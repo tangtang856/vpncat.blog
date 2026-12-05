@@ -14,7 +14,7 @@ export const BLOG_CATEGORIES = [
 
 const RAW_BLOGS = [
   // 1. 机场选购与避坑 (10)
-  ["how-to-choose-vpn-airport", "selection", "VPN 与代理机场怎么选？核心评估维度与实用建议", "对比传统商业 VPN 与代理机场的底层差异，提供 2026 年四大核心选型标准。"],
+  ["how-to-choose-vpn-airport", "selection", "VPN 与代理机场怎么选？核心评估维度与实用建议", "对比传统商业 VPN 与代理机场的底层差异，提供 2027 年四大核心选型标准。"],
   ["avoid-airport-scams", "selection", "避坑指南：购买机场前如何识别跑路风险与虚假测速", "总结低价年付陷阱、虚假测速截图、无工单通道等 7 个高风险跑路信号。"],
   ["monthly-vs-yearly-airport", "selection", "机场月付好还是年付好？新手试错与资金风险控制分析", "从跑路风险、线路退化与折算优惠三个维度，给出月付与年付的理性决策边界。"],
   ["airport-refund-and-sla", "selection", "机场有退款和 SLA 保障吗？购买前必看的条款细节", "解析第三方机场服务常见退款限制、工单响应周期与服务可用性预期。"],

@@ -485,7 +485,7 @@ function buildPage({
 <body data-root="${prefix}">
   <div class="top-strip">
     <div class="container top-strip-inner">
-      <span>2026 中文机场资讯门户 · 收录 14 家主流方案 · 100 篇选购指南 + 30 篇实操教程</span>
+      <span>2027 中文机场资讯门户 · 收录 14 家主流方案 · 100 篇选购指南 + 30 篇实操教程</span>
       <span><a href="${prefix}compare/index.html">多机场横向对比</a> · <a href="${prefix}ranking/value/index.html">性价比排行榜</a> · 更新：${TODAY}</span>
     </div>
   </div>
@@ -554,7 +554,7 @@ function buildPage({
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 VPNCat (vpncat.blog). 保留所有权利。</span>
+        <span>© 2027 VPNCat (vpncat.blog). 保留所有权利。</span>
         <span>最后更新：${TODAY}｜仅作网络技术与信息参考</span>
       </div>
     </div>
@@ -673,9 +673,9 @@ function registerAndBuild(opts) {
 // 1. HOME PAGE (13 Sections as specified)
 registerAndBuild({
   filePath: "index.html",
-  title: "机场推荐与VPN节点选购指南（2026）｜科学上网性价比与避坑评测 - VPNCat",
-  description: "2026 中文机场推荐与 VPN 节点选购指南：提供机场性价比核算、IEPL专线与中转对比、独立评测档案、横向比较工具及 Windows/iOS/Android/macOS 客户端教程。",
-  h1: "2026 机场推荐与 VPN 节点选购指南：真实核验与避坑参考",
+  title: "机场推荐与VPN节点选购指南（2027）｜科学上网性价比与避坑评测 - VPNCat",
+  description: "2027 中文机场推荐与 VPN 节点选购指南：提供机场性价比核算、IEPL专线与中转对比、独立评测档案、横向比较工具及 Windows/iOS/Android/macOS 客户端教程。",
+  h1: "2027 机场推荐与 VPN 节点选购指南：真实核验与避坑参考",
   activeNav: "home",
   schemaExtra: [
     {
@@ -701,8 +701,8 @@ registerAndBuild({
   <section class="hero-portal">
     <div class="container hero-split">
       <div>
-        <span class="hero-badge">2026 旗舰级机场评测与节点数据库 · 坚持不虚构测速</span>
-        <h1>2026 机场推荐与 VPN 节点选购指南：真实核验与避坑参考</h1>
+        <span class="hero-badge">2027 旗舰级机场评测与节点数据库 · 坚持不虚构测速</span>
+        <h1>2027 机场推荐与 VPN 节点选购指南：真实核验与避坑参考</h1>
         <p class="hero-lead">
           挑选稳定好用的<strong>机场推荐</strong>与 <strong>VPN 节点</strong>，不能只看营销广告，而要看线路架构（IEPL 专线或优化中转）、流量倍率、落地 IP 纯净度与月付试错门槛。本站基于统一资料库，为你提供<strong>性价比机场</strong>精算、参数对比与全平台配置教程。
         </p>
@@ -713,7 +713,7 @@ registerAndBuild({
         </div>
         <p class="hero-note">透明声明：全站 14 家机场价格与月度流量已核对；未做本地晚高峰实测跑分一律如实标注，绝不虚构截图。</p>
       </div>
-      <aside class="hero-glass-panel" aria-label="2026 机场速查看板">
+      <aside class="hero-glass-panel" aria-label="2027 机场速查看板">
         <div class="hero-kpi-grid">
           <div class="kpi-card">
             <div class="kpi-num">14 家</div>
@@ -1019,7 +1019,7 @@ registerAndBuild({
         <article class="portal-brand-card" style="justify-content:space-between;">
           <div>
             <span class="badge badge-blue">头条深度指南</span>
-            <h3 style="margin-top:10px;font-size:1.25rem;"><a href="blog/how-to-choose-vpn-airport/index.html">VPN 与代理机场怎么选？2026 核心评估维度与实用建议</a></h3>
+            <h3 style="margin-top:10px;font-size:1.25rem;"><a href="blog/how-to-choose-vpn-airport/index.html">VPN 与代理机场怎么选？2027 核心评估维度与实用建议</a></h3>
             <p>详细拆解传统商业 VPN 与代理机场在协议抗干扰、分流精细度、晚高峰路由与计费模式上的底层差异，给出适用于新手与进阶用户的四步选型标准。</p>
           </div>
           <div class="card-footer">
@@ -1275,16 +1275,16 @@ const rankings = [
   {
     slug: "overall",
     title: "VPN 机场综合排行榜：线路质量、协议支持与透明度评估｜VPNCat",
-    desc: "2026 VPN 机场综合评估排行榜：公开评分规则，不虚构测速结果，基于可核验维度对比。",
-    h1: "2026 VPN 机场综合评估排行榜",
+    desc: "2027 VPN 机场综合评估排行榜：公开评分规则，不虚构测速结果，基于可核验维度对比。",
+    h1: "2027 VPN 机场综合评估排行榜",
     conclusion: "综合评价兼顾线路架构稳定性、客户端协议兼容性、套餐透明度与风险控制。在缺乏实测跑分数据时，本榜单绝不使用虚构测速参与加权评分。",
     basis: "评估维度包括：线路架构说明透明度、主流协议支持（SS/Trojan/VLESS/Hysteria2）、月付支持度、以及文档与客服入口完整性。未核实字段统一标为“尚未核实”。"
   },
   {
     slug: "value",
-    title: "性价比机场排行榜（2026）：每GB成本核算与套餐对比｜VPNCat",
-    desc: "2026 性价比机场排行榜：采用“套餐价格 ÷ 实际可用流量（含倍率折算）”公开公式核算每 GB 单价。",
-    h1: "2026 性价比机场排行榜：每 GB 单价与流量倍率核算指南",
+    title: "性价比机场排行榜（2027）：每GB成本核算与套餐对比｜VPNCat",
+    desc: "2027 性价比机场排行榜：采用“套餐价格 ÷ 实际可用流量（含倍率折算）”公开公式核算每 GB 单价。",
+    h1: "2027 性价比机场排行榜：每 GB 单价与流量倍率核算指南",
     conclusion: "真正的高性价比不是绝对低价，而是在可接受的稳定性前提下获得更低的每 GB 实际可用成本。月付与年付、不限时流量包必须分开核算。",
     basis: "每 GB 单价 = 套餐价格 ÷ (标称流量 ÷ 常用主力节点倍率)。未核实价格与流量的方案不参与自动价格排序，仅作结构化展示。"
   },

@@ -284,7 +284,7 @@ window.VPNCAT_AIRPORTS = [
 ];
 
 window.VPNCAT_SEARCH_INDEX = [
-  { title: "首页：2026 机场推荐与 VPN 节点选购指南", desc: "14 家机场推荐、快速答案、排行榜与新手入门入口", url: "index.html" },
+  { title: "首页：2027 机场推荐与 VPN 节点选购指南", desc: "14 家机场推荐、快速答案、排行榜与新手入门入口", url: "index.html" },
   { title: "微风网络 Breezenet 评测与套餐", desc: "¥8/月起 · 200GB/月 (¥0.04/GB) · IEPL/IPLC专线 · 优惠码 weifeng90", url: "review/breezenet/index.html" },
   { title: "暮光网络 评测与套餐", desc: "¥20/月起 · 120GB/月 (¥0.167/GB) · 专线节点 VLESS", url: "review/twilight/index.html" },
   { title: "飞猫云 评测与套餐", desc: "¥7/月起 · 150GB/月 (¥0.047/GB) · IEPL/中转 · 优惠码 flycat888", url: "review/flycat/index.html" },
