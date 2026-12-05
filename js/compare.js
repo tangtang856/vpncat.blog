@@ -5,7 +5,7 @@
 
   var rootPrefix = document.body.getAttribute("data-root") || "";
   var data = window.VPNCAT_AIRPORTS || [];
-  var selectedIds = ["airport-value", "airport-iepl"];
+  var selectedIds = ["breezenet", "invisible", "flycat"];
 
   var selectEl = document.getElementById("compare-select");
   var addBtn = document.getElementById("compare-add-btn");
@@ -98,8 +98,11 @@
         }
       },
       {
-        label: "详情入口",
+        label: "详情与官网入口",
         fn: function (a) {
+          var affBtn = a.affiliateUrl
+            ? ' <a class="btn btn-sm btn-primary" href="' + a.affiliateUrl + '" target="_blank" rel="nofollow sponsored noopener">前往官网</a>'
+            : "";
           return (
             '<a class="btn btn-sm btn-secondary" href="' +
             rootPrefix +
@@ -108,7 +111,8 @@
             '<a class="btn btn-sm btn-secondary" href="' +
             rootPrefix +
             a.profilePath +
-            '">品牌档案</a>'
+            '">品牌档案</a>' +
+            affBtn
           );
         }
       }
@@ -158,7 +162,7 @@
 
   if (resetBtn) {
     resetBtn.addEventListener("click", function () {
-      selectedIds = ["airport-value", "airport-iepl"];
+      selectedIds = ["breezenet", "invisible", "flycat"];
       render();
     });
   }

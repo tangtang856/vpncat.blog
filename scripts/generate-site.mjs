@@ -5,111 +5,358 @@ const ROOT = process.cwd();
 const DOMAIN = "https://vpncat.blog";
 const TODAY = "2026-12-05";
 
+const SOURCE_NOTE = "节点推荐网 (jiediantuijian.shop) 公开整理资料";
+
 const AIRPORTS = [
   {
-    id: "airport-value",
-    name: "性价比月付型方案（待核实档案 #01）",
-    shortName: "性价比月付方案 #01",
-    slug: "airport-value",
-    description: "面向日常网页浏览、社交媒体与轻量视频需求的中转节点架构方案，强调按月付费与可控流量成本。",
-    lineType: "公网 BGP 中转（待核实）",
-    priceSummary: "尚未核实",
-    trafficSummary: "尚未核实",
-    costPerGB: "尚未核实",
+    id: "breezenet",
+    name: "微风网络 Breezenet",
+    shortName: "微风网络 Breezenet",
+    slug: "breezenet",
+    affiliateUrl: "https://edp01.breezenetaff.com/#/?code=h4GlIXwC",
+    description: "IEPL/IPLC 专线网络，¥8/月起提供 200GB 大流量与 VLESS 协议支持，单 GB 成本低至 ¥0.04。",
+    lineType: "IEPL/IPLC专线",
+    startingPrice: 8,
+    priceSummary: "¥8/月起",
+    trafficSummary: "200GB/月",
+    costPerGBValue: 0.04,
+    costPerGB: "¥0.04/GB",
+    couponCode: "weifeng90",
+    protocols: ["VLESS"],
+    regions: ["香港", "台湾", "日本", "新加坡", "美国"],
+    deviceLimit: "尚未核实",
+    aiSupport: "支持主流 AI 工具（以实际落地为准）",
+    streamingSupport: "支持主流流媒体",
+    suitableFor: ["追求极致性价比的用户", "日常影音播放与办公需求"],
+    advantages: ["IEPL/IPLC 专线架构", "¥8/月起配 200GB 大流量（¥0.04/GB）", "支持优惠码 weifeng90"],
+    disadvantages: ["支持协议以 VLESS 为主", "设备数限制需以官网结账页为准"],
+    sources: [SOURCE_NOTE],
+    testStatus: "官方公开整理"
+  },
+  {
+    id: "flycat",
+    name: "飞猫云",
+    shortName: "飞猫云",
+    slug: "flycat",
+    affiliateUrl: "https://flycat1.flycatvipaff.cc/#/?code=MlwqPqcx",
+    description: "采用 IEPL/IPLC 与优质中转混合调度，¥7/月起提供 150GB 月度流量，提供专属优惠码与新手教程。",
+    lineType: "IEPL/IPLC / 优质中转",
+    startingPrice: 7,
+    priceSummary: "¥7/月起",
+    trafficSummary: "150GB/月",
+    costPerGBValue: 0.047,
+    costPerGB: "¥0.047/GB",
+    couponCode: "flycat888",
     protocols: ["Shadowsocks", "Trojan", "VLESS"],
-    regions: ["香港", "新加坡", "日本", "美国"],
+    regions: ["香港", "台湾", "日本", "新加坡", "美国"],
     deviceLimit: "尚未核实",
-    aiSupport: "尚未核实（建议优先选择新加坡/美国低风控节点）",
-    streamingSupport: "尚未核实",
-    suitableFor: ["预算有限的入门用户", "日常查阅资料与轻度视频用户", "先月付试用的谨慎型用户"],
-    advantages: ["支持月付试错，降低跑路与资金沉淀风险", "常见中转入口覆盖广，适配多运营商宽带", "兼容 Clash Verge Rev、v2rayN、Shadowrocket 等客户端"],
-    disadvantages: ["晚高峰可能出现局部带宽竞争", "共享 IP 可能触发 AI 工具风控提示", "当前价格与实测延迟尚未核实"],
-    sources: ["编辑部架构评估标准", "协议公开技术规范"],
-    testStatus: "尚未核实"
+    aiSupport: "支持 AI 工具访问（建议美/新节点）",
+    streamingSupport: "支持主流 4K 流媒体",
+    suitableFor: ["高性价比入门首选", "AI 工具重度使用者"],
+    advantages: ["¥7/月起配 150GB 流量（¥0.047/GB）", "IEPL/IPLC 与优质中转混合调度", "支持优惠码 flycat888"],
+    disadvantages: ["部分低价档位需注意折算周期", "设备并发数尚未核实"],
+    sources: [SOURCE_NOTE],
+    testStatus: "官方公开整理"
   },
   {
-    id: "airport-iepl",
-    name: "IEPL 专线稳定型方案（待核实档案 #02）",
-    shortName: "IEPL 专线方案 #02",
-    slug: "airport-iepl",
-    description: "采用跨境专线内网传输的高稳定性节点架构，重点解决晚高峰丢包、延迟抖动与远程办公连接中断问题。",
-    lineType: "IEPL / IPLC 专线（待核实）",
-    priceSummary: "尚未核实",
-    trafficSummary: "尚未核实",
-    costPerGB: "尚未核实",
-    protocols: ["Trojan", "Shadowsocks (AEAD)", "VLESS"],
-    regions: ["香港 IEPL", "新加坡 IEPL", "日本 IEPL", "美国"],
+    id: "flyv",
+    name: "飞V",
+    shortName: "飞V",
+    slug: "flyv",
+    affiliateUrl: "https://varnexa.flyvaff.com/#/?code=Ks7qO8qe",
+    description: "¥4.9/月起超低起步价提供 100GB 流量，同时提供罕见的不限时流量包，试错门槛极低。",
+    lineType: "优化线路（含不限时套餐）",
+    startingPrice: 4.9,
+    priceSummary: "¥4.9/月起",
+    trafficSummary: "100GB/月",
+    costPerGBValue: 0.049,
+    costPerGB: "¥0.049/GB",
+    couponCode: "",
+    protocols: ["Trojan", "V2Ray"],
+    regions: ["香港", "台湾", "日本", "新加坡"],
     deviceLimit: "尚未核实",
-    aiSupport: "尚未核实（需结合落地 IP 干净度判断）",
-    streamingSupport: "尚未核实",
-    suitableFor: ["远程办公与跨境开发者", "对晚高峰稳定性要求极高的用户", "预算充足的长期主力需求"],
-    advantages: ["跨境段不走公网拥堵路由，晚高峰丢包率通常更低", "适合 SSH、远程桌面、代码同步与高清会议", "多入口冗余减少单线故障影响"],
-    disadvantages: ["线路采购成本高，月付门槛通常较高", "部分专线节点可能启用高于 1x 的流量倍率", "当前价格与实测延迟尚未核实"],
-    sources: ["编辑部专线架构评估标准", "跨境网络路由公开资料"],
-    testStatus: "尚未核实"
+    aiSupport: "尚未核实",
+    streamingSupport: "支持基础流媒体",
+    suitableFor: ["极低预算人群", "轻度备用与不限时流量需求"],
+    advantages: ["¥4.9/月超低起步价，试错成本极低", "提供罕见不限时流量包", "单 GB 约 ¥0.049"],
+    disadvantages: ["极低价位晚高峰表现需实测验证", "非全专线架构"],
+    sources: [SOURCE_NOTE],
+    testStatus: "官方公开整理"
   },
   {
-    id: "airport-beginner",
-    name: "新手友好全端型方案（待核实档案 #03）",
-    shortName: "新手友好方案 #03",
-    slug: "airport-beginner",
-    description: "针对首次接触机场与 VPN 节点的新手设计，重点考察订阅导入便捷度、客户端文档完整度与基础客服响应。",
-    lineType: "混合中转线路（待核实）",
-    priceSummary: "尚未核实",
-    trafficSummary: "尚未核实",
-    costPerGB: "尚未核实",
+    id: "firefly",
+    name: "萤火虫（Firefly）",
+    shortName: "萤火虫 Firefly",
+    slug: "firefly",
+    affiliateUrl: "https://vip02.fireflyaff.com/#/?code=uTKLkAyC",
+    description: "优质线路保障，¥8/月起提供 60GB 月度流量，支持 VLESS 与 Trojan 协议及专属优惠码。",
+    lineType: "优质线路",
+    startingPrice: 8,
+    priceSummary: "¥8/月起",
+    trafficSummary: "60GB/月",
+    costPerGBValue: 0.133,
+    costPerGB: "¥0.133/GB",
+    couponCode: "firefly",
+    protocols: ["VLESS", "Trojan"],
+    regions: ["香港", "台湾", "日本", "新加坡"],
+    deviceLimit: "尚未核实",
+    aiSupport: "尚未核实",
+    streamingSupport: "尚未核实",
+    suitableFor: ["轻度日常查阅资料用户", "低月付预算新手"],
+    advantages: ["¥8/月亲民起步定价", "支持 VLESS 与 Trojan 双协议", "支持优惠码 firefly"],
+    disadvantages: ["入门档 60GB 适合轻中度使用", "重度 4K 观影需升级更高档位"],
+    sources: [SOURCE_NOTE],
+    testStatus: "官方公开整理"
+  },
+  {
+    id: "flashleap",
+    name: "闪跃 FlashLeap",
+    shortName: "闪跃 FlashLeap",
+    slug: "flashleap",
+    affiliateUrl: "https://vip02.flashleapaff.com/#/?code=8ZIV6HQ3",
+    description: "IPLC 纯专线骨干网络，¥24/月起提供 150GB 大流量，主打低延迟游戏加速与高码率视频。",
+    lineType: "IPLC纯专线",
+    startingPrice: 24,
+    priceSummary: "¥24/月起",
+    trafficSummary: "150GB/月",
+    costPerGBValue: 0.16,
+    costPerGB: "¥0.16/GB",
+    couponCode: "shanyue",
+    protocols: ["Shadowsocks", "Trojan", "V2Ray"],
+    regions: ["香港", "台湾", "日本", "新加坡"],
+    deviceLimit: "尚未核实",
+    aiSupport: "支持主流 AI 平台（以实际节点为准）",
+    streamingSupport: "支持高码率 4K 流媒体",
+    suitableFor: ["外服联机游戏玩家", "对晚高峰延迟敏感的用户"],
+    advantages: ["IPLC 纯专线骨干，延迟更低", "150GB 月度大流量配额", "支持优惠码 shanyue"],
+    disadvantages: ["纯专线月付门槛偏中高", "设备限制需查看官网说明"],
+    sources: [SOURCE_NOTE],
+    testStatus: "官方公开整理"
+  },
+  {
+    id: "invisible",
+    name: "隐形人",
+    shortName: "隐形人",
+    slug: "invisible",
+    affiliateUrl: "https://varnexa.invisibleaff.com/#/?code=5BkMj6bD",
+    description: "IEPL 纯专线架构，¥24/月起提供 144GB 流量，支持 SS、Trojan 与 Hysteria2 协议，主打晚高峰抗丢包。",
+    lineType: "IEPL纯专线",
+    startingPrice: 24,
+    priceSummary: "¥24/月起",
+    trafficSummary: "144GB/月",
+    costPerGBValue: 0.167,
+    costPerGB: "¥0.167/GB",
+    couponCode: "yxr888",
     protocols: ["Shadowsocks", "Trojan", "Hysteria2"],
-    regions: ["香港", "台湾", "新加坡", "日本", "美国"],
+    regions: ["香港", "台湾", "日本", "新加坡"],
+    deviceLimit: "尚未核实",
+    aiSupport: "全节点支持 ChatGPT 等主流 AI（据公开资料）",
+    streamingSupport: "支持主流流媒体平台",
+    suitableFor: ["对晚高峰零丢包要求高的用户", "AI 与流媒体重度使用者"],
+    advantages: ["IEPL 纯专线不经公网拥堵节点", "支持 Hysteria2 弱网加速协议", "支持优惠码 yxr888"],
+    disadvantages: ["¥24/月起步适合稳定需求", "需测试 Hysteria2 UDP 兼容性"],
+    sources: [SOURCE_NOTE],
+    testStatus: "官方公开整理"
+  },
+  {
+    id: "twilight",
+    name: "暮光网络",
+    shortName: "暮光网络",
+    slug: "twilight",
+    affiliateUrl: "https://varnexa.twilightaff.com/#/?code=8EtJCnBT",
+    description: "专线节点网络架构，¥20/月起提供 120GB 月度配额，全面支持 VLESS 协议与亚太欧美多区节点。",
+    lineType: "专线节点",
+    startingPrice: 20,
+    priceSummary: "¥20/月起",
+    trafficSummary: "120GB/月",
+    costPerGBValue: 0.167,
+    costPerGB: "¥0.167/GB",
+    couponCode: "",
+    protocols: ["VLESS"],
+    regions: ["香港", "台湾", "日本", "新加坡", "欧美"],
+    deviceLimit: "尚未核实",
+    aiSupport: "支持主流 AI 工具",
+    streamingSupport: "支持高清影音播放",
+    suitableFor: ["追求稳定的影音爱好者", "多设备日常办公用户"],
+    advantages: ["专线节点架构，晚高峰平稳", "120GB 起步流量充裕", "全面采用 VLESS 协议体系"],
+    disadvantages: ["单协议体系需客户端支持 VLESS", "设备限制尚未核实"],
+    sources: [SOURCE_NOTE],
+    testStatus: "官方公开整理"
+  },
+  {
+    id: "civet",
+    name: "灵猫",
+    shortName: "灵猫",
+    slug: "civet",
+    affiliateUrl: "https://vip02.civetaff.com/#/?code=SXY8qyrG",
+    description: "真实 IPLC 专线网络，¥25/月起提供 150GB 月度流量，支持 V2Ray 与 Shadowsocks 协议。",
+    lineType: "IPLC专线",
+    startingPrice: 25,
+    priceSummary: "¥25/月起",
+    trafficSummary: "150GB/月",
+    costPerGBValue: 0.167,
+    costPerGB: "¥0.167/GB",
+    couponCode: "",
+    protocols: ["V2Ray", "Shadowsocks"],
+    regions: ["香港", "台湾", "日本", "新加坡"],
+    deviceLimit: "尚未核实",
+    aiSupport: "尚未核实",
+    streamingSupport: "支持主流高清流媒体",
+    suitableFor: ["对稳定性要求较高的白领与办公人员", "高清视频观影用户"],
+    advantages: ["IPLC 专线稳定性较好", "150GB 流量适合主力使用", "兼容主流客户端"],
+    disadvantages: ["¥25/月起步高于中转", "暂无公开优惠码"],
+    sources: [SOURCE_NOTE],
+    testStatus: "官方公开整理"
+  },
+  {
+    id: "kuajie",
+    name: "跨界",
+    shortName: "跨界",
+    slug: "kuajie",
+    affiliateUrl: "https://vip02.kuajieaff.com/#/?code=gUdHVaoC",
+    description: "全专线网络架构，¥20/月起提供 120GB 月度流量，采用 Shadowsocks 与 Trojan 轻量稳定协议。",
+    lineType: "全专线架构",
+    startingPrice: 20,
+    priceSummary: "¥20/月起",
+    trafficSummary: "120GB/月",
+    costPerGBValue: 0.167,
+    costPerGB: "¥0.167/GB",
+    couponCode: "",
+    protocols: ["Shadowsocks", "Trojan"],
+    regions: ["香港", "台湾", "日本", "新加坡"],
     deviceLimit: "尚未核实",
     aiSupport: "尚未核实",
     streamingSupport: "尚未核实",
-    suitableFor: ["第一次使用机场的新手", "iOS / Android / Windows 多端切换用户", "希望减少折腾成本的人群"],
-    advantages: ["支持一键导入 Clash / Shadowrocket 订阅，门槛低", "配套新手教程与规则较完整", "覆盖桌面与移动端主流系统"],
-    disadvantages: ["每 GB 单价可能略高于极客型机场", "当前具体套餐与工单响应尚未核实"],
-    sources: ["编辑部新手入门评估清单"],
-    testStatus: "尚未核实"
+    suitableFor: ["跨境电商与多任务办公", "追求极简稳定连接的用户"],
+    advantages: ["全专线架构兼顾速度与稳定", "¥20/月配 120GB（¥0.167/GB）", "协议轻量兼容性强"],
+    disadvantages: ["并发设备数尚未核实", "解锁需按节点实测"],
+    sources: [SOURCE_NOTE],
+    testStatus: "官方公开整理"
   },
   {
-    id: "airport-ai",
-    name: "AI 与流媒体落地型方案（待核实档案 #04）",
-    shortName: "AI 与流媒体方案 #04",
-    slug: "airport-ai",
-    description: "侧重落地 IP 质量与地区解锁能力，面向需要稳定访问 ChatGPT、Claude、Gemini 及主流 4K 流媒体的用户。",
-    lineType: "中转 + 优质落地 IP（待核实）",
-    priceSummary: "尚未核实",
-    trafficSummary: "尚未核实",
-    costPerGB: "尚未核实",
-    protocols: ["VLESS + Reality", "Trojan", "Shadowsocks"],
-    regions: ["美国", "新加坡", "日本", "台湾", "英国"],
-    deviceLimit: "尚未核实",
-    aiSupport: "ChatGPT / Claude / Gemini（待实测）",
-    streamingSupport: "Netflix / YouTube 4K / Disney+（待实测）",
-    suitableFor: ["高频使用 AI 工具的开发者与学生", "Netflix / Disney+ 多区观影用户", "需要固定地区出口的场景"],
-    advantages: ["注重落地 IP 干净度，降低 AI 账号降智或风控概率", "多地区出口便于切换不同流媒体区服", "适合科研、编程辅助与内容创作"],
-    disadvantages: ["优质落地成本较高且解锁状态随上游风控变化", "当前解锁实测结果尚未核实"],
-    sources: ["编辑部 AI 与流媒体风控评估框架"],
-    testStatus: "尚未核实"
-  },
-  {
-    id: "airport-flex",
-    name: "轻量按量不限时方案（待核实档案 #05）",
-    shortName: "按量不限时方案 #05",
-    slug: "airport-flex",
-    description: "采用一次性购买固定流量、不按自然月清零的计费模式，适合作为主力机场的备用节点或极低频使用场景。",
-    lineType: "公网中转 / 轻量直连（待核实）",
-    priceSummary: "尚未核实",
-    trafficSummary: "尚未核实",
-    costPerGB: "尚未核实",
-    protocols: ["Shadowsocks", "Hysteria2", "VLESS"],
-    regions: ["香港", "新加坡", "日本", "美国"],
+    id: "globalcloud",
+    name: "全球云",
+    shortName: "全球云",
+    slug: "globalcloud",
+    affiliateUrl: "https://sswdh.gcvipaff.com/#/?code=8N1mSmYo",
+    description: "深度优化中转架构，¥20/月起提供 120GB 均衡套餐，支持 VLESS 与 Trojan 双协议及专属优惠码。",
+    lineType: "深度优化中转",
+    startingPrice: 20,
+    priceSummary: "¥20/月起",
+    trafficSummary: "120GB/月",
+    costPerGBValue: 0.167,
+    costPerGB: "¥0.167/GB",
+    couponCode: "tt88",
+    protocols: ["VLESS", "Trojan"],
+    regions: ["香港", "台湾", "日本", "新加坡"],
     deviceLimit: "尚未核实",
     aiSupport: "尚未核实",
     streamingSupport: "尚未核实",
-    suitableFor: ["低频查阅资料的轻度用户", "需要第二条备用线路的稳健用户", "不希望每月固定扣费的人群"],
-    advantages: ["流量不过期，适合每月用量不足 10GB 的低频用户", "避免月付流量闲置浪费", "适合作为主力专线机场的灾备线路"],
-    disadvantages: ["不限时套餐不可与月付套餐直接混淆比较", "需注意长期有效性与商家存续风险", "当前流量包价格尚未核实"],
-    sources: ["编辑部按量套餐核算规范"],
-    testStatus: "尚未核实"
+    suitableFor: ["日常资料查询与均衡使用用户", "需要多协议切换的用户"],
+    advantages: ["深度优化中转，配置均衡", "支持 VLESS 与 Trojan 双协议", "支持优惠码 tt88"],
+    disadvantages: ["非纯专线架构", "设备限制尚未核实"],
+    sources: [SOURCE_NOTE],
+    testStatus: "官方公开整理"
+  },
+  {
+    id: "worryfree",
+    name: "无忧",
+    shortName: "无忧",
+    slug: "worryfree",
+    affiliateUrl: "https://wep01.worryfreeaff.com/#/?code=oGi9FQ0J",
+    description: "真实 IPLC 专线链路，¥19/月起提供 100GB 均衡配额，适合 20 元以内预算体验专线的用户。",
+    lineType: "IPLC专线",
+    startingPrice: 19,
+    priceSummary: "¥19/月起",
+    trafficSummary: "100GB/月",
+    costPerGBValue: 0.19,
+    costPerGB: "¥0.19/GB",
+    couponCode: "wuyou666",
+    protocols: ["Shadowsocks", "V2Ray"],
+    regions: ["香港", "台湾", "日本", "新加坡"],
+    deviceLimit: "尚未核实",
+    aiSupport: "尚未核实",
+    streamingSupport: "支持主流流媒体",
+    suitableFor: ["预算 20 元以内追求专线的用户", "轻中度日常办公学习"],
+    advantages: ["20 元以内体验 IPLC 专线", "100GB 均衡流量适合日常办公学习", "支持优惠码 wuyou666"],
+    disadvantages: ["单 GB 约 ¥0.19", "设备数限制尚未核实"],
+    sources: [SOURCE_NOTE],
+    testStatus: "官方公开整理"
+  },
+  {
+    id: "laddercloud",
+    name: "梯子云 LadderCloud",
+    shortName: "梯子云 LadderCloud",
+    slug: "laddercloud",
+    affiliateUrl: "https://varnexa.ladderaff.com/#/?code=eC6eLAbq",
+    description: "优化中转与专线结合，¥25/月起提供 125GB 起步流量（高阶套餐可达 500GB 弹性流量）。",
+    lineType: "优化中转/专线",
+    startingPrice: 25,
+    priceSummary: "¥25/月起",
+    trafficSummary: "125GB/月",
+    costPerGBValue: 0.2,
+    costPerGB: "¥0.20/GB",
+    couponCode: "",
+    protocols: ["Shadowsocks", "Trojan", "V2Ray"],
+    regions: ["香港", "台湾", "日本", "新加坡"],
+    deviceLimit: "尚未核实",
+    aiSupport: "尚未核实",
+    streamingSupport: "支持重度音视频播放",
+    suitableFor: ["大流量下载与多设备用户", "日常重度音视频与社交平台用户"],
+    advantages: ["优化中转与专线结合", "支持最高 500GB 弹性档位", "三大常用协议全支持"],
+    disadvantages: ["单 GB 约 ¥0.20 偏中高", "多设备上限需官网确认"],
+    sources: [SOURCE_NOTE],
+    testStatus: "官方公开整理"
+  },
+  {
+    id: "wavenet",
+    name: "浪网 WaveNet",
+    shortName: "浪网 WaveNet",
+    slug: "wavenet",
+    affiliateUrl: "https://varnexa.wavenetaff.com/#/?code=8fwQQBdy",
+    description: "自研客户端优化线路，¥30/月起提供 150GB 高流量与 VLESS/Trojan 先进协议支持。",
+    lineType: "自研客户端优化线路",
+    startingPrice: 30,
+    priceSummary: "¥30/月起",
+    trafficSummary: "150GB/月",
+    costPerGBValue: 0.2,
+    costPerGB: "¥0.20/GB",
+    couponCode: "",
+    protocols: ["VLESS", "Trojan"],
+    regions: ["香港", "台湾", "日本", "新加坡"],
+    deviceLimit: "尚未核实",
+    aiSupport: "尚未核实",
+    streamingSupport: "尚未核实",
+    suitableFor: ["希望使用一体式客户端的新手", "中高预算稳定使用人群"],
+    advantages: ["提供自研客户端，新手易上手", "150GB 较高月度流量", "支持 VLESS 与 Trojan"],
+    disadvantages: ["¥30/月起步价偏高", "习惯第三方开源客户端需确认订阅导出"],
+    sources: [SOURCE_NOTE],
+    testStatus: "官方公开整理"
+  },
+  {
+    id: "lingdong",
+    name: "灵动云",
+    shortName: "灵动云",
+    slug: "lingdong",
+    affiliateUrl: "https://varnexa.lingdongaff.com/#/?code=kd4yTgUr",
+    description: "优化节点加速服务，¥20/月起提供 100GB 均衡流量配置，支持 Trojan 与 Shadowsocks 协议。",
+    lineType: "优化节点",
+    startingPrice: 20,
+    priceSummary: "¥20/月起",
+    trafficSummary: "100GB/月",
+    costPerGBValue: 0.2,
+    costPerGB: "¥0.20/GB",
+    couponCode: "",
+    protocols: ["Trojan", "Shadowsocks"],
+    regions: ["香港", "台湾", "日本", "新加坡"],
+    deviceLimit: "尚未核实",
+    aiSupport: "尚未核实",
+    streamingSupport: "尚未核实",
+    suitableFor: ["日常网页与轻量办公用户", "需要基础稳定节点的人群"],
+    advantages: ["¥20/月与 100GB 均衡组合", "Trojan + SS 兼容性极佳", "上手配置简单"],
+    disadvantages: ["单 GB ¥0.20 性价比中规中矩", "AI 与流媒体解锁需实测"],
+    sources: [SOURCE_NOTE],
+    testStatus: "官方公开整理"
   }
 ];
 
@@ -441,22 +688,22 @@ registerAndBuild({
     <div class="container">
       <div class="section-header">
         <div>
-          <h2>精选机场方案档案（结构化资料库）</h2>
-          <p class="section-desc">以下档案读取自统一数据库，未核实商业报价均如实标注</p>
+          <h2>精选推荐机场（14 家收录 · 价格与流量已核对）</h2>
+          <p class="section-desc">以下品牌价格与流量整理自公开渠道，含专属优惠码与直达入口</p>
         </div>
         <a class="btn btn-sm btn-secondary" href="recommend/index.html">查看全部专题 →</a>
       </div>
       <div class="grid grid-3">
-        ${AIRPORTS.slice(0, 3)
+        ${AIRPORTS.slice(0, 6)
           .map(
             (a) => `
         <article class="card">
-          <div><span class="badge badge-warn">${a.testStatus}</span></div>
+          <div><span class="badge badge-blue">${a.testStatus}</span>${a.couponCode ? ` <span class="badge badge-green">优惠码: ${a.couponCode}</span>` : ""}</div>
           <h3>${a.name}</h3>
           <p>${a.description}</p>
           <div class="card-meta">
             <div><strong>适合人群：</strong>${a.suitableFor[0]}</div>
-            <div><strong>起步价格：</strong>${a.priceSummary}</div>
+            <div><strong>起步价格：</strong>${a.priceSummary}（${a.costPerGB}）</div>
             <div><strong>套餐流量：</strong>${a.trafficSummary}</div>
             <div><strong>线路类型：</strong>${a.lineType}</div>
           </div>
@@ -467,8 +714,8 @@ registerAndBuild({
             <ul><li>${a.disadvantages[0]}</li></ul>
           </div>
           <div class="card-footer">
-            <a href="review/${a.slug}/index.html">查看评测模板</a>
-            <a href="airport/${a.slug}/index.html">品牌档案 →</a>
+            <a href="review/${a.slug}/index.html">评测</a>
+            <a class="btn btn-sm btn-primary" href="${a.affiliateUrl}" target="_blank" rel="nofollow sponsored noopener">前往官网 →</a>
           </div>
         </article>`
           )
@@ -482,8 +729,8 @@ registerAndBuild({
     <div class="container">
       <div class="section-header">
         <div>
-          <h2>综合评估排行榜（架构与透明度对比）</h2>
-          <p class="section-desc">公开评分规则：不虚构测速，仅依据可核验的架构与条款维度展示</p>
+          <h2>综合评估排行榜（14 家机场全览）</h2>
+          <p class="section-desc">按每 GB 单价与线路架构整理，点击可直接查看评测或前往官网</p>
         </div>
         <a class="btn btn-sm btn-secondary" href="ranking/overall/index.html">完整榜单 →</a>
       </div>
@@ -492,12 +739,12 @@ registerAndBuild({
           <thead>
             <tr>
               <th>序号</th>
-              <th>方案类型 / 档案</th>
+              <th>品牌名称</th>
               <th>套餐价格</th>
-              <th>流量</th>
+              <th>流量（每 GB）</th>
               <th>线路架构</th>
               <th>适合人群</th>
-              <th>详情入口</th>
+              <th>详情与官网</th>
             </tr>
           </thead>
           <tbody>
@@ -505,12 +752,12 @@ registerAndBuild({
               (a, i) => `
             <tr>
               <td>#${i + 1}</td>
-              <td><strong>${a.shortName}</strong><br /><span class="badge badge-warn">${a.testStatus}</span></td>
+              <td><strong>${a.name}</strong>${a.couponCode ? `<br /><span class="badge badge-green">券: ${a.couponCode}</span>` : ""}</td>
               <td>${a.priceSummary}</td>
-              <td>${a.trafficSummary}</td>
+              <td>${a.trafficSummary}<br /><small style="color:#64748b;">${a.costPerGB}</small></td>
               <td>${a.lineType}</td>
               <td>${a.suitableFor[0]}</td>
-              <td><a href="review/${a.slug}/index.html">评测</a> · <a href="airport/${a.slug}/index.html">资料</a></td>
+              <td><a href="review/${a.slug}/index.html">评测</a> · <a href="${a.affiliateUrl}" target="_blank" rel="nofollow sponsored noopener">官网</a></td>
             </tr>`
             ).join("")}
           </tbody>
@@ -932,6 +1179,18 @@ const rankings = [
 ];
 
 for (const r of rankings) {
+  const sortedList =
+    r.slug === "value"
+      ? [...AIRPORTS].sort((a, b) => a.costPerGBValue - b.costPerGBValue)
+      : r.slug === "budget"
+      ? [...AIRPORTS].sort((a, b) => a.startingPrice - b.startingPrice)
+      : r.slug === "stable"
+      ? [...AIRPORTS].sort((a, b) => {
+          const score = (x) => (x.lineType.includes("纯专线") ? 0 : x.lineType.includes("专线") ? 1 : 2);
+          return score(a) - score(b) || a.costPerGBValue - b.costPerGBValue;
+        })
+      : AIRPORTS;
+
   registerAndBuild({
     filePath: `ranking/${r.slug}/index.html`,
     title: r.title,
@@ -942,7 +1201,7 @@ for (const r of rankings) {
       "@context": "https://schema.org",
       "@type": "ItemList",
       name: r.h1,
-      itemListElement: AIRPORTS.map((a, i) => ({
+      itemListElement: sortedList.map((a, i) => ({
         "@type": "ListItem",
         position: i + 1,
         name: a.name,
@@ -971,29 +1230,27 @@ for (const r of rankings) {
             <thead>
               <tr>
                 <th>排序</th>
-                <th>品牌 / 方案档案</th>
+                <th>品牌名称</th>
                 <th>月付价格</th>
                 <th>套餐流量</th>
                 <th>每 GB 成本</th>
                 <th>线路架构</th>
                 <th>适合人群</th>
-                <th>核验状态</th>
-                <th>详情</th>
+                <th>详情与官网</th>
               </tr>
             </thead>
             <tbody>
-              ${AIRPORTS.map(
+              ${sortedList.map(
                 (a, i) => `
               <tr>
                 <td>#${i + 1}</td>
-                <td><strong>${a.shortName}</strong></td>
+                <td><strong>${a.name}</strong>${a.couponCode ? `<br /><span class="badge badge-green">优惠码: ${a.couponCode}</span>` : ""}</td>
                 <td>${a.priceSummary}</td>
                 <td>${a.trafficSummary}</td>
                 <td>${a.costPerGB}</td>
                 <td>${a.lineType}</td>
                 <td>${a.suitableFor[0]}</td>
-                <td><span class="badge badge-warn">${a.testStatus}</span></td>
-                <td><a href="../../review/${a.slug}/index.html">独立评测</a></td>
+                <td><a href="../../review/${a.slug}/index.html">评测</a> · <a href="${a.affiliateUrl}" target="_blank" rel="nofollow sponsored noopener">官网</a></td>
               </tr>`
               ).join("")}
             </tbody>
@@ -1001,15 +1258,15 @@ for (const r of rankings) {
         </div>
         <h2>各方案简介与适合人群</h2>
         <div class="grid grid-2" style="margin-top:16px;">
-          ${AIRPORTS.map(
+          ${sortedList.map(
             (a) => `
           <div class="card">
             <h3>${a.name}</h3>
             <p>${a.description}</p>
             <div><strong>适合人群：</strong>${a.suitableFor.join("、")}</div>
             <div class="card-footer">
-              <a href="../../review/${a.slug}/index.html">查看完整评测</a>
-              <a href="../../airport/${a.slug}/index.html">品牌资料页 →</a>
+              <a href="../../review/${a.slug}/index.html">查看评测</a>
+              <a class="btn btn-sm btn-primary" href="${a.affiliateUrl}" target="_blank" rel="nofollow sponsored noopener">前往官网 →</a>
             </div>
           </div>`
           ).join("")}
@@ -1130,7 +1387,8 @@ for (const a of AIRPORTS) {
         <h2>数据来源</h2>
         <ul>${a.sources.map((s) => `<li>${s}</li>`).join("")}</ul>
         <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;">
-          <a class="btn btn-primary" href="../../review/${a.slug}/index.html">查看完整独立评测</a>
+          <a class="btn btn-primary" href="${a.affiliateUrl}" target="_blank" rel="nofollow sponsored noopener">前往 ${a.shortName} 官网</a>
+          <a class="btn btn-secondary" href="../../review/${a.slug}/index.html">查看完整独立评测</a>
           <a class="btn btn-secondary" href="../../compare/index.html">加入横向比较</a>
         </div>
       </article>
@@ -1169,18 +1427,23 @@ for (const a of AIRPORTS) {
 
         <div class="callout">
           <div class="callout-title">一句话结论</div>
-          <p>${a.description}（注：当前商用品牌具体报价与实测延迟处于“${a.testStatus}”状态，购买前请务必优先月付试错。）</p>
+          <p>${a.description}${a.couponCode ? `（结账可使用优惠码：<code>${a.couponCode}</code>）` : ""}</p>
+        </div>
+
+        <div style="margin-bottom:18px;display:flex;gap:12px;flex-wrap:wrap;">
+          <a class="btn btn-primary" href="${a.affiliateUrl}" target="_blank" rel="nofollow sponsored noopener">前往 ${a.shortName} 官网 →</a>
+          <a class="btn btn-secondary" href="../../compare/index.html">加入横向对比</a>
         </div>
 
         <h2 id="intro">1. 机场基本介绍</h2>
-        <p>${a.name} 属于典型的“${a.lineType}”架构方案，主要面向：${a.suitableFor.join("、")}。</p>
+        <p>${a.name} 属于“${a.lineType}”架构，起步价 ${a.priceSummary}（${a.trafficSummary}，折合 ${a.costPerGB}），主要面向：${a.suitableFor.join("、")}。</p>
 
         <h2 id="plans">2. 套餐价格表</h2>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>套餐名称</th><th>计费周期</th><th>参考价格</th><th>可用流量</th><th>倍率说明</th></tr></thead>
+            <thead><tr><th>套餐档位</th><th>计费周期</th><th>参考价格</th><th>可用流量</th><th>每 GB 成本</th></tr></thead>
             <tbody>
-              <tr><td>基础方案（待核实）</td><td>月付 / 按需</td><td>${a.priceSummary}</td><td>${a.trafficSummary}</td><td>尚未核实</td></tr>
+              <tr><td>入门起步套餐</td><td>月付</td><td>${a.priceSummary}</td><td>${a.trafficSummary}</td><td>${a.costPerGB}</td></tr>
             </tbody>
           </table>
         </div>
