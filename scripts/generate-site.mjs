@@ -499,6 +499,7 @@ function buildPage({
         ${navHtml}
       </nav>
       <div class="header-actions">
+        <button id="open-contact-btn" class="btn-contact" type="button" aria-label="联络我们">联络我们</button>
         <button id="open-search-btn" class="btn-search" type="button" aria-label="站内搜索">搜索</button>
         <button id="mobile-menu-btn" class="btn-menu" type="button" aria-expanded="false" aria-controls="main-nav">菜单</button>
       </div>
@@ -566,6 +567,42 @@ function buildPage({
         <button id="close-search-btn" class="btn btn-sm btn-secondary" type="button">关闭</button>
       </div>
       <div id="site-search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <div id="contact-modal" class="search-modal" role="dialog" aria-modal="true" aria-label="联络我们">
+    <div class="search-dialog contact-dialog">
+      <div class="contact-header">
+        <div>
+          <h3 style="margin:0 0 4px;">联络我们 · 官方沟通渠道</h3>
+          <p class="card-meta" style="margin:0;">机场资料核验纠错、客户端使用咨询或商务合作，请通过以下官方渠道联系我们。</p>
+        </div>
+        <button id="close-contact-btn" class="btn btn-sm btn-secondary" type="button">关闭</button>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="contact-card-title">Gmail 官方邮箱</div>
+          <div class="contact-card-val">xintangtang888@gmail.com</div>
+          <p style="font-size:0.84rem;color:#64748b;margin:0;">适用于商务合作洽谈、长篇资料提交与内容纠错反馈。</p>
+          <div class="contact-card-actions">
+            <a class="btn btn-sm btn-primary" href="mailto:xintangtang888@gmail.com">发送 Gmail 邮件</a>
+            <button class="btn btn-sm btn-secondary" type="button" data-copy-text="xintangtang888@gmail.com">复制邮箱</button>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-title">Telegram 即时联络</div>
+          <div class="contact-card-val">@xintangtang</div>
+          <p style="font-size:0.84rem;color:#64748b;margin:0;">适用于快速选型咨询、节点情况反馈与即时合作沟通。</p>
+          <div class="contact-card-actions">
+            <a class="btn btn-sm btn-primary" href="https://t.me/xintangtang" target="_blank" rel="noopener noreferrer">打开 Telegram</a>
+            <button class="btn btn-sm btn-secondary" type="button" data-copy-text="@xintangtang">复制账号</button>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:0.84rem;color:#64748b;">
+        <span>工作时间：周一至周日 09:00–22:00（UTC+8）</span>
+        <a href="${prefix}contact/index.html">查看完整联系页面 →</a>
+      </div>
     </div>
   </div>
 
@@ -2054,11 +2091,31 @@ const trustPages = [
   },
   {
     filePath: "contact/index.html",
-    title: "联系方式与内容纠错反馈｜VPNCat",
-    desc: "联系 VPNCat 编辑部：提交机场资料核验纠错、教程补充建议或合作咨询。",
-    h1: "联系方式",
-    body: `<p>如你发现本站任何页面的价格、倍率、协议或客户端教程存在过时或错误，欢迎通过 GitHub Issues 或邮件与我们联系核实。</p>
-    <ul><li><strong>项目仓库：</strong>https://github.com/tangtang856/vpncat.blog</li><li><strong>联系邮箱：</strong>contact@vpncat.blog（上线后启用）</li></ul>`
+    title: "联络我们：Gmail 与 Telegram 官方联系方式｜VPNCat",
+    desc: "联系 VPNCat 编辑部：提供 Gmail（xintangtang888@gmail.com）与 Telegram（@xintangtang）官方沟通渠道，受理机场资料核验、用户咨询与商务合作。",
+    h1: "联络我们",
+    body: `<p>无论您是需要机场选型咨询、发现页面价格或倍率需要纠错，还是希望洽谈商务合作与品牌收录，均可通过以下官方渠道直接联系我们：</p>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="contact-card-title">Gmail 官方邮箱</div>
+        <div class="contact-card-val">xintangtang888@gmail.com</div>
+        <p style="font-size:0.88rem;color:#64748b;margin:0;">适用于商务合作、媒体联络、详细资料补充与版权纠错，通常在 24 小时内回复。</p>
+        <div class="contact-card-actions">
+          <a class="btn btn-sm btn-primary" href="mailto:xintangtang888@gmail.com">发送 Gmail 邮件</a>
+          <button class="btn btn-sm btn-secondary" type="button" data-copy-text="xintangtang888@gmail.com">复制邮箱</button>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-card-title">Telegram 即时联络</div>
+        <div class="contact-card-val">@xintangtang</div>
+        <p style="font-size:0.88rem;color:#64748b;margin:0;">适用于实时选型建议、客户端配置问题与高效商务沟通。</p>
+        <div class="contact-card-actions">
+          <a class="btn btn-sm btn-primary" href="https://t.me/xintangtang" target="_blank" rel="noopener noreferrer">打开 Telegram 对话</a>
+          <button class="btn btn-sm btn-secondary" type="button" data-copy-text="@xintangtang">复制账号</button>
+        </div>
+      </div>
+    </div>
+    <ul><li><strong>项目仓库：</strong>https://github.com/tangtang856/vpncat.blog</li><li><strong>响应时间：</strong>周一至周日 09:00–22:00（UTC+8）</li></ul>`
   },
   {
     filePath: "editorial-policy/index.html",

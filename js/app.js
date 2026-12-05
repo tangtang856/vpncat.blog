@@ -98,4 +98,54 @@
       renderResults(searchInput.value);
     });
   }
+
+  // Contact Modal & Copy Actions
+  var contactBtn = document.getElementById("open-contact-btn");
+  var contactModal = document.getElementById("contact-modal");
+  var closeContactBtn = document.getElementById("close-contact-btn");
+
+  if (contactBtn && contactModal) {
+    contactBtn.addEventListener("click", function () {
+      contactModal.classList.add("open");
+    });
+  }
+  if (closeContactBtn && contactModal) {
+    closeContactBtn.addEventListener("click", function () {
+      contactModal.classList.remove("open");
+    });
+  }
+  if (contactModal) {
+    contactModal.addEventListener("click", function (e) {
+      if (e.target === contactModal) {
+        contactModal.classList.remove("open");
+      }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && contactModal.classList.contains("open")) {
+        contactModal.classList.remove("open");
+      }
+    });
+  }
+
+  document.addEventListener("click", function (e) {
+    var copyBtn = e.target.closest("[data-copy-text]");
+    if (!copyBtn) return;
+    var text = copyBtn.getAttribute("data-copy-text");
+    if (!text) return;
+    var orig = copyBtn.textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        copyBtn.textContent = "已复制";
+        setTimeout(function () { copyBtn.textContent = orig; }, 1600);
+      });
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); copyBtn.textContent = "已复制"; } catch (err) {}
+      document.body.removeChild(ta);
+      setTimeout(function () { copyBtn.textContent = orig; }, 1600);
+    }
+  });
 })();
