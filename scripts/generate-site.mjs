@@ -611,6 +611,19 @@ function sidebarHtml(prefix, tocItems = []) {
   </aside>`;
 }
 
+function renderPagerHtml(prevHref, prevTitle, nextHref, nextTitle, prevLabel = "← 上一篇", nextLabel = "下一篇 →") {
+  return `<nav class="article-pager" aria-label="上下篇导航">
+    <a class="pager-link" href="${prevHref}">
+      <span class="pager-dir">${prevLabel}</span>
+      <span class="pager-title">${escapeHtml(prevTitle)}</span>
+    </a>
+    <a class="pager-link pager-link-next" href="${nextHref}">
+      <span class="pager-dir">${nextLabel}</span>
+      <span class="pager-title">${escapeHtml(nextTitle)}</span>
+    </a>
+  </nav>`;
+}
+
 const writtenUrls = [];
 function registerAndBuild(opts) {
   buildPage(opts);
@@ -1420,7 +1433,10 @@ registerAndBuild({
   </section>`
 });
 
-for (const a of AIRPORTS) {
+for (let i = 0; i < AIRPORTS.length; i++) {
+  const a = AIRPORTS[i];
+  const prevA = AIRPORTS[(i - 1 + AIRPORTS.length) % AIRPORTS.length];
+  const nextA = AIRPORTS[(i + 1) % AIRPORTS.length];
   const brandTitleBase = a.shortName;
   const couponText = a.couponCode ? `，结账可使用优惠码 ${a.couponCode}` : "";
   const speedExpectation = a.lineType.includes("纯专线") || a.lineType.includes("IEPL") || a.lineType.includes("IPLC")
@@ -1483,6 +1499,7 @@ for (const a of AIRPORTS) {
           <a class="btn btn-secondary" href="../../review/${a.slug}/index.html">查看完整深度评测</a>
           <a class="btn btn-secondary" href="../../compare/index.html">加入横向比较</a>
         </div>
+        ${renderPagerHtml(`../${prevA.slug}/index.html`, prevA.shortName, `../${nextA.slug}/index.html`, nextA.shortName, "← 上一家档案", "下一家档案 →")}
       </article>
       ${sidebarHtml("../../")}
     </div>`
@@ -1602,6 +1619,7 @@ for (const a of AIRPORTS) {
           <a class="btn btn-primary" href="${a.affiliateUrl}" target="_blank" rel="nofollow sponsored noopener">前往 ${a.shortName} 官网</a>
           <a class="btn btn-secondary" href="../../compare/index.html">前往机场横向比较 →</a>
         </div>
+        ${renderPagerHtml(`../${prevA.slug}/index.html`, `${prevA.shortName} 评测`, `../${nextA.slug}/index.html`, `${nextA.shortName} 评测`, "← 上一家评测", "下一家评测 →")}
       </article>
       ${sidebarHtml("../../", [
         { id: "intro", label: "基本介绍与定位" },
@@ -1680,7 +1698,10 @@ registerAndBuild({
   </section>`
 });
 
-for (const g of GUIDES_LIST) {
+for (let gIdx = 0; gIdx < GUIDES_LIST.length; gIdx++) {
+  const g = GUIDES_LIST[gIdx];
+  const prevG = GUIDES_LIST[(gIdx - 1 + GUIDES_LIST.length) % GUIDES_LIST.length];
+  const nextG = GUIDES_LIST[(gIdx + 1) % GUIDES_LIST.length];
   registerAndBuild({
     filePath: `guides/${g.slug}/index.html`,
     title: g.title,
@@ -1718,7 +1739,8 @@ for (const g of GUIDES_LIST) {
           <li>导入订阅失败时，检查是否开启了其他代理软件冲突，或尝试切换手机热点更新订阅。</li>
           <li>能连上但网页打不开，先核对系统时间是否与网络时间同步（误差超过 60 秒会导致部分协议握手失败）。</li>
         </ul>
-        <p><strong>延伸阅读：</strong><a href="../../glossary/airport-and-nodes/index.html">什么是机场与节点</a> · <a href="../../guides/troubleshooting-checklist/index.html">10 步故障排查手册</a></p>
+        <p><strong>延伸阅读：</strong><a href="../../glossary/airport-and-nodes/index.html">什么是机场与节点</a> · <a href="../../guides/troubleshooting-checklist/index.html">10 步故障排查手册</a> · <a href="../../guides/index.html">返回全部 30 篇教程</a></p>
+        ${renderPagerHtml(`../${prevG.slug}/index.html`, prevG.h1.split("：")[0], `../${nextG.slug}/index.html`, nextG.h1.split("：")[0], "← 上一篇教程", "下一篇教程 →")}
       </article>
       ${sidebarHtml("../../")}
     </div>`
@@ -1825,7 +1847,10 @@ registerAndBuild({
   </section>`
 });
 
-for (const g of glossaries) {
+for (let glIdx = 0; glIdx < glossaries.length; glIdx++) {
+  const g = glossaries[glIdx];
+  const prevGl = glossaries[(glIdx - 1 + glossaries.length) % glossaries.length];
+  const nextGl = glossaries[(glIdx + 1) % glossaries.length];
   registerAndBuild({
     filePath: `glossary/${g.slug}/index.html`,
     title: g.title,
@@ -1857,7 +1882,8 @@ for (const g of glossaries) {
           <p>${g.lead}</p>
         </div>
         ${g.sections.map((s) => `<h2>${s.title}</h2><p>${s.body}</p>`).join("")}
-        <p><strong>相关推荐：</strong><a href="${g.guideLink}">${g.guideLabel}</a></p>
+        <p><strong>相关推荐：</strong><a href="${g.guideLink}">${g.guideLabel}</a> · <a href="../../glossary/index.html">返回知识百科目录</a></p>
+        ${renderPagerHtml(`../${prevGl.slug}/index.html`, prevGl.h1.split("：")[0], `../${nextGl.slug}/index.html`, nextGl.h1.split("：")[0], "← 上一个词条", "下一个词条 →")}
       </article>
       ${sidebarHtml("../../")}
     </div>`
@@ -1924,8 +1950,10 @@ for (let idx = 0; idx < BLOG_POSTS.length; idx++) {
   const b = BLOG_POSTS[idx];
   const meta = CATEGORY_META[b.category];
   const sameCat = BLOG_POSTS.filter((x) => x.category === b.category && x.slug !== b.slug);
-  const nextArticle = sameCat[idx % sameCat.length];
-  const prevArticle = sameCat[(idx + 1) % sameCat.length];
+  const relA = sameCat[idx % sameCat.length];
+  const relB = sameCat[(idx + 1) % sameCat.length];
+  const prevB = BLOG_POSTS[(idx - 1 + BLOG_POSTS.length) % BLOG_POSTS.length];
+  const nextB = BLOG_POSTS[(idx + 1) % BLOG_POSTS.length];
 
   registerAndBuild({
     filePath: `blog/${b.slug}/index.html`,
@@ -1968,9 +1996,11 @@ for (let idx = 0; idx < BLOG_POSTS.length; idx++) {
         <ul>
           <li><strong>专题入口：</strong><a href="${meta.topicUrl}">${meta.topicLabel}</a></li>
           <li><strong>配套教程：</strong><a href="${meta.guideUrl}">${meta.guideLabel}</a></li>
-          <li><strong>同栏目延伸：</strong><a href="../${nextArticle.slug}/index.html">${nextArticle.h1}</a></li>
-          <li><strong>更多参考：</strong><a href="../${prevArticle.slug}/index.html">${prevArticle.h1}</a></li>
+          <li><strong>同栏目延伸：</strong><a href="../${relA.slug}/index.html">${relA.h1}</a></li>
+          <li><strong>更多参考：</strong><a href="../${relB.slug}/index.html">${relB.h1}</a></li>
+          <li><strong>栏目目录：</strong><a href="../index.html">查看全部 100 篇文章目录</a></li>
         </ul>
+        ${renderPagerHtml(`../${prevB.slug}/index.html`, `#${((idx - 1 + BLOG_POSTS.length) % BLOG_POSTS.length) + 1} ${prevB.h1}`, `../${nextB.slug}/index.html`, `#${((idx + 1) % BLOG_POSTS.length) + 1} ${nextB.h1}`, "← 上一篇文章", "下一篇文章 →")}
       </article>
       ${sidebarHtml("../../")}
     </div>`
