@@ -4,17 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>机场订阅与 Clash 分流规则教程：直连、代理与广告拦截｜VPNCat</title>
-  <meta name="description" content="深入理解 Clash / Mihomo 分流规则：如何区分 DIRECT 直连、PROXY 代理与 REJECT 拦截，避免浪费节点流量。" />
+  <meta name="description" content="深入理解 Clash / Mihomo 分流规则：区分 DIRECT 直连、PROXY 代理与 REJECT 拦截，避免浪费流量。" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://vpncat.blog/guides/clash-rules/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="VPNCat" />
   <meta property="og:title" content="机场订阅与 Clash 分流规则教程：直连、代理与广告拦截｜VPNCat" />
-  <meta property="og:description" content="深入理解 Clash / Mihomo 分流规则：如何区分 DIRECT 直连、PROXY 代理与 REJECT 拦截，避免浪费节点流量。" />
+  <meta property="og:description" content="深入理解 Clash / Mihomo 分流规则：区分 DIRECT 直连、PROXY 代理与 REJECT 拦截，避免浪费流量。" />
   <meta property="og:url" content="https://vpncat.blog/guides/clash-rules/" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="机场订阅与 Clash 分流规则教程：直连、代理与广告拦截｜VPNCat" />
-  <meta name="twitter:description" content="深入理解 Clash / Mihomo 分流规则：如何区分 DIRECT 直连、PROXY 代理与 REJECT 拦截，避免浪费节点流量。" />
+  <meta name="twitter:description" content="深入理解 Clash / Mihomo 分流规则：区分 DIRECT 直连、PROXY 代理与 REJECT 拦截，避免浪费流量。" />
   <link rel="stylesheet" href="../../css/style.css" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"VPNCat","url":"https://vpncat.blog/","description":"专注中文机场推荐、VPN 节点线路科普、横向比较与客户端使用教程的独立资讯站。"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://vpncat.blog/"},{"@type":"ListItem","position":2,"name":"使用教程","item":"https://vpncat.blog/guides/"},{"@type":"ListItem","position":3,"name":"订阅与分流规则教程","item":"https://vpncat.blog/guides/clash-rules/"}]}</script>
@@ -44,21 +44,21 @@
       <article class="article-main">
         <h1>订阅与分流规则教程：如何实现国内外流量智能分流</h1>
         <div class="article-meta-bar">
-          <span>栏目：客户端教程</span>
+          <span>栏目：客户端与规则教程</span>
           <span>发布与更新：2026-12-05</span>
         </div>
         <div class="callout">
           <div class="callout-title">核心说明</div>
-          <p>合理配置分流规则不仅能保证国内网站秒开，还能避免百度网盘、B 站或系统更新误走海外节点而白白消耗机场流量。</p>
+          <p>合理配置分流规则既能保证国内网站直连秒开，又能避免国内下载流量误走节点。</p>
         </div>
         <h2>操作步骤</h2>
-        <ol><li>Rule（规则模式）：日常首选，根据域名与 GeoIP 数据库自动判断国内直连、国外代理。</li><li>Global（全局模式）：所有流量强制走选定节点，仅在规则失效排查问题时临时使用。</li><li>Direct（直连模式）：完全关闭代理转发，等同于关闭软件代理。</li><li>若使用 ChatGPT 等 AI 服务，建议在规则中将 OpenAI 相关域名独立分组并绑定至美国或新加坡低风控节点。</li></ol>
+        <ol><li>Rule（规则模式）为日常首选，根据域名与 GeoIP 自动分流。</li><li>Global（全局模式）强制所有流量走选定节点，仅作排查问题时临时使用。</li><li>Direct（直连模式）完全不经过代理转发。</li><li>使用 AI 工具时建议单独设置规则组并固定绑定美/新节点。</li></ol>
         <h2>常见排查建议</h2>
         <ul>
           <li>导入订阅失败时，检查是否开启了其他代理软件冲突，或尝试切换手机热点更新订阅。</li>
           <li>能连上但网页打不开，先核对系统时间是否与网络时间同步（误差超过 60 秒会导致部分协议握手失败）。</li>
         </ul>
-        <p><strong>延伸阅读：</strong><a href="../../glossary/native-ip-and-unlock/index.html">了解原生 IP 与流媒体/AI 解锁原理</a></p>
+        <p><strong>延伸阅读：</strong><a href="../../glossary/airport-and-nodes/index.html">什么是机场与节点</a> · <a href="../../guides/troubleshooting-checklist/index.html">10 步故障排查手册</a></p>
       </article>
       <aside class="sidebar">
     

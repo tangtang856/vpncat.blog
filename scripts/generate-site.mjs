@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { BLOG_CATEGORIES, BLOG_POSTS, GUIDES_LIST } from "./content-catalog.mjs";
 
 const ROOT = process.cwd();
 const DOMAIN = "https://vpncat.blog";
@@ -1536,91 +1537,12 @@ registerAndBuild({
   </section>`
 });
 
-// 6. GUIDES (5 Tutorials)
-const guides = [
-  {
-    slug: "windows",
-    title: "Windows 机场与 VPN 客户端使用教程（Clash Verge Rev / v2rayN）｜VPNCat",
-    desc: "Windows 科学上网教程：详细介绍 Clash Verge Rev 与 v2rayN 的下载、订阅链接导入、系统代理与 TUN 模式开启方法。",
-    h1: "Windows 使用教程：订阅导入、规则分流与常见问题排查",
-    lead: "Windows 端目前最主流且开源维护活跃的客户端为 Clash Verge Rev（适合规则分流）与 v2rayN（轻量直观）。",
-    steps: [
-      "从官方 GitHub Releases 下载对应系统架构（通常为 x64）的安装包并完成安装。",
-      "登录机场面板复制 Clash 订阅链接（或通用订阅链接）。",
-      "在客户端“订阅 / Profiles”页面粘贴订阅地址并点击下载更新。",
-      "切换至“代理 / Proxies”选择规则模式（Rule），开启“系统代理”即可正常访问。",
-      "若部分桌面软件或终端不走系统代理，可开启客户端的 TUN 虚拟网卡模式。"
-    ],
-    glossaryLink: "../../glossary/protocols-ss-trojan-vless-hysteria2/index.html",
-    glossaryLabel: "了解 Shadowsocks / Trojan / VLESS 协议区别"
-  },
-  {
-    slug: "android",
-    title: "Android 安卓机场客户端使用教程（Clash Meta / v2rayNG）｜VPNCat",
-    desc: "Android 安卓机场使用教程：Clash Meta for Android 与 v2rayNG 安装配置、订阅更新与后台保活省电设置。",
-    h1: "Android 使用教程：客户端安装、订阅配置与省电优化",
-    lead: "Android 平台推荐优先使用 Clash Meta for Android（Mihomo 核心）或 v2rayNG，均支持多协议与分应用代理。",
-    steps: [
-      "通过官方 GitHub 或 F-Droid 下载正版 APK 安装包，切勿安装来源不明的第三方修改版。",
-      "打开客户端进入“配置 / 订阅”，选择“从 URL 导入”，粘贴机场订阅链接并保存。",
-      "在系统设置中将该客户端的电池优化设为“不受限制”，防止锁屏后后台断连。",
-      "如需让微信、支付宝等国内应用完全直连，可在分应用代理中仅勾选需要走代理的应用。"
-    ],
-    glossaryLink: "../../glossary/airport-and-nodes/index.html",
-    glossaryLabel: "了解什么是机场与机场节点"
-  },
-  {
-    slug: "ios",
-    title: "iOS（iPhone / iPad）机场使用教程（Shadowrocket / Stash）｜VPNCat",
-    desc: "iOS 机场使用教程：如何通过外区 Apple ID 下载 Shadowrocket 小火箭或 Stash，导入订阅并配置分流。",
-    h1: "iOS 使用教程：外区 Apple ID、订阅导入与分流设置",
-    lead: "国区 App Store 已下架所有代理工具，iPhone 与 iPad 用户需先使用非中国大陆区（如美区、港区）Apple ID 登录 App Store 下载付费软件。",
-    steps: [
-      "在 App Store 登录外区 Apple ID（切勿在系统“设置”登录 iCloud，以免锁机），购买并下载 Shadowrocket 或 Stash。",
-      "在机场官网点击“一键导入 Shadowrocket”或复制订阅链接。",
-      "打开 Shadowrocket，点击右上角“+”号，类型选择 Subscribe，粘贴 URL 并保存。",
-      "将全局路由设置为“配置（Config）”以实现国内外自动分流，点击顶部开关并在系统弹窗中允许添加 VPN 配置。"
-    ],
-    glossaryLink: "../../glossary/traffic-multiplier/index.html",
-    glossaryLabel: "了解机场流量倍率怎么计算"
-  },
-  {
-    slug: "macos",
-    title: "macOS 机场客户端使用教程（Clash Verge Rev / Surge）｜VPNCat",
-    desc: "macOS 苹果电脑机场使用教程：Clash Verge Rev 安装、Apple Silicon 适配、TUN 模式与终端代理环境变量配置。",
-    h1: "macOS 使用教程：系统代理、TUN 模式与终端代理配置",
-    lead: "macOS（Intel 与 Apple Silicon M 系列）用户可使用开源的 Clash Verge Rev，或功能更丰富的付费软件 Surge。",
-    steps: [
-      "下载对应芯片版本（aarch64 对应 M1/M2/M3/M4，x64 对应 Intel）的 dmg 安装包。",
-      "拖入 Applications 文件夹并打开，若提示无法验证开发者，前往“系统设置 → 隐私与安全性”点击“仍要打开”。",
-      "导入机场订阅链接并开启“系统代理”，浏览器即可正常使用。",
-      "开发者在 Terminal 中使用 curl / git / npm 时，可复制客户端提供的终端代理命令（如 export https_proxy=...）或开启 TUN 模式。"
-    ],
-    glossaryLink: "../../glossary/iepl-iplc/index.html",
-    glossaryLabel: "了解为什么开发者偏爱 IEPL 专线"
-  },
-  {
-    slug: "clash-rules",
-    title: "机场订阅与 Clash 分流规则教程：直连、代理与广告拦截｜VPNCat",
-    desc: "深入理解 Clash / Mihomo 分流规则：如何区分 DIRECT 直连、PROXY 代理与 REJECT 拦截，避免浪费节点流量。",
-    h1: "订阅与分流规则教程：如何实现国内外流量智能分流",
-    lead: "合理配置分流规则不仅能保证国内网站秒开，还能避免百度网盘、B 站或系统更新误走海外节点而白白消耗机场流量。",
-    steps: [
-      "Rule（规则模式）：日常首选，根据域名与 GeoIP 数据库自动判断国内直连、国外代理。",
-      "Global（全局模式）：所有流量强制走选定节点，仅在规则失效排查问题时临时使用。",
-      "Direct（直连模式）：完全关闭代理转发，等同于关闭软件代理。",
-      "若使用 ChatGPT 等 AI 服务，建议在规则中将 OpenAI 相关域名独立分组并绑定至美国或新加坡低风控节点。"
-    ],
-    glossaryLink: "../../glossary/native-ip-and-unlock/index.html",
-    glossaryLabel: "了解原生 IP 与流媒体/AI 解锁原理"
-  }
-];
-
+// 6. GUIDES (30 Tutorials)
 registerAndBuild({
   filePath: "guides/index.html",
-  title: "机场与 VPN 新手使用教程中心：全平台客户端配置指南｜VPNCat",
-  description: "VPNCat 教程中心：覆盖 Windows、Android、iOS、macOS 主流客户端安装、订阅导入与分流规则教程。",
-  h1: "新手使用教程中心",
+  title: "机场与 VPN 新手使用教程中心：全平台 30 篇实操配置指南｜VPNCat",
+  description: "VPNCat 教程中心：覆盖 Windows、Android、iOS、macOS、Linux、OpenWrt 软路由、Apple TV、游戏主机与分流规则的 30 篇完整教程。",
+  h1: "新手使用教程中心（共 30 篇实操教程）",
   activeNav: "guides",
   breadcrumbs: [
     { label: "首页", href: "index.html" },
@@ -1629,13 +1551,14 @@ registerAndBuild({
   bodyHtml: `
   <section class="section">
     <div class="container">
-      <h1>新手使用教程中心</h1>
-      <p>选择你正在使用的设备系统，按照步骤完成客户端下载、订阅导入与分流优化：</p>
+      <h1>新手使用教程中心（共 30 篇实操教程）</h1>
+      <p>覆盖桌面端、移动端、电视盒子、游戏主机、软路由与规则分流排错，按设备与场景选择对应教程：</p>
       <div class="grid grid-3">
-        ${guides
+        ${GUIDES_LIST
           .map(
-            (g) => `
+            (g, idx) => `
         <article class="card">
+          <div class="card-meta">教程 #${idx + 1}</div>
           <h3><a href="${g.slug}/index.html">${g.h1.split("：")[0]}</a></h3>
           <p>${g.desc}</p>
           <div class="card-footer"><a href="${g.slug}/index.html">查看教程 →</a></div>
@@ -1647,7 +1570,7 @@ registerAndBuild({
   </section>`
 });
 
-for (const g of guides) {
+for (const g of GUIDES_LIST) {
   registerAndBuild({
     filePath: `guides/${g.slug}/index.html`,
     title: g.title,
@@ -1671,7 +1594,7 @@ for (const g of guides) {
       <article class="article-main">
         <h1>${g.h1}</h1>
         <div class="article-meta-bar">
-          <span>栏目：客户端教程</span>
+          <span>栏目：客户端与规则教程</span>
           <span>发布与更新：${TODAY}</span>
         </div>
         <div class="callout">
@@ -1685,7 +1608,7 @@ for (const g of guides) {
           <li>导入订阅失败时，检查是否开启了其他代理软件冲突，或尝试切换手机热点更新订阅。</li>
           <li>能连上但网页打不开，先核对系统时间是否与网络时间同步（误差超过 60 秒会导致部分协议握手失败）。</li>
         </ul>
-        <p><strong>延伸阅读：</strong><a href="${g.glossaryLink}">${g.glossaryLabel}</a></p>
+        <p><strong>延伸阅读：</strong><a href="../../glossary/airport-and-nodes/index.html">什么是机场与节点</a> · <a href="../../guides/troubleshooting-checklist/index.html">10 步故障排查手册</a></p>
       </article>
       ${sidebarHtml("../../")}
     </div>`
@@ -1831,79 +1754,25 @@ for (const g of glossaries) {
   });
 }
 
-// 8. BLOG ARTICLES (5 Selection Guides)
-const blogs = [
-  {
-    slug: "how-to-choose-vpn-airport",
-    title: "VPN 与机场有什么区别？2026 稳定 VPN 选购与节点评估标准｜VPNCat",
-    desc: "深入对比传统商业 VPN 与代理机场的差异，提供 2026 年选择稳定 VPN 与机场节点的四大核心标准。",
-    h1: "VPN 与代理机场怎么选？核心评估维度与实用建议",
-    lead: "如果你需要针对国内网络环境的高速分流、低延迟与多设备灵活配置，代理机场通常比传统商业 VPN 更合适；若侧重单一海外加密隧道且对国内直连无要求，可考虑传统 VPN。",
-    sections: [
-      { title: "一、底层架构与协议差异", body: "传统 VPN 多基于 OpenVPN 或 WireGuard，协议特征较固定；代理机场主要采用 Shadowsocks、Trojan、VLESS、Hysteria2，配合国内中转或 IEPL 专线，连接成功率与分流精细度更高。" },
-      { title: "二、评估一家机场的四大维度", body: "1. 线路架构（专线还是公网中转）；2. 计费透明度（是否支持月付、倍率是否清晰）；3. 落地 IP 质量（是否影响 AI 与流媒体）；4. 客户端生态与工单响应。" }
-    ],
-    relatedTopic: "../../recommend/beginner/index.html",
-    relatedLabel: "查看新手梯子推荐专题"
-  },
-  {
-    slug: "cost-effective-airport-guide",
-    title: "性价比机场怎么选？月付、年付、倍率与不限时套餐精算｜VPNCat",
-    desc: "手把手教你核算性价比机场的真实成本：区分月付、年付、流量倍率与不限时流量包，避免被低价陷阱误导。",
-    h1: "性价比机场精算指南：别只看标称流量与最低月价",
-    lead: "判断性价比的唯一客观标准是“实际可用流量单价 + 晚高峰可用率”。很多看似每月只要几元的套餐，折算 2x/3x 倍率与晚高峰丢包后并不划算。",
-    sections: [
-      { title: "一、月付 vs 年付 vs 不限时", body: "月付试错成本最低；年付虽单价低但存在商家跑路或线路降级风险；不限时流量包仅适合每月用量极低的备用场景，不可与月付套餐直接比月均价。" },
-      { title: "二、避免低价超售陷阱", body: "服务器带宽与专线都有硬性成本，远低于行业合理区间的超低价无限流量套餐往往伴随严重超售。" }
-    ],
-    relatedTopic: "../../ranking/value/index.html",
-    relatedLabel: "查看性价比排行榜"
-  },
-  {
-    slug: "iepl-vs-bgp-nodes",
-    title: "VPN 节点线路解析：IEPL 专线、IPLC 与 BGP 中转有什么区别？｜VPNCat",
-    desc: "全面解析 VPN 节点常见的 IEPL 专线、IPLC 专线与 BGP 公网中转线路差异，帮你根据预算选对节点。",
-    h1: "VPN 节点线路详解：IEPL 专线、IPLC 与 BGP 中转对比",
-    lead: "节点名称里的 BGP、中转、IEPL 直接决定了晚高峰 20:00–23:00 的网络体验。预算充足且重度办公选 IEPL；日常浏览与轻度视频选优质 BGP 中转即可。",
-    sections: [
-      { title: "BGP 公网中转", body: "通过国内多线 BGP 机房转发到海外落地，白天速度很快，但在国际出口拥堵时段可能受骨干网波动影响。" },
-      { title: "IEPL / IPLC 专线", body: "跨境段走运营商独立内网专线，物理层面避开公网拥堵，延迟稳定且丢包率极低。" }
-    ],
-    relatedTopic: "../../recommend/premium/index.html",
-    relatedLabel: "查看高端专线专题"
-  },
-  {
-    slug: "ai-vpn-nodes-guide",
-    title: "使用 ChatGPT、Claude 与 Gemini 对 VPN 节点有哪些要求？｜VPNCat",
-    desc: "解决 ChatGPT 降智、Claude 封号与 Gemini 无法访问问题：详解 AI 工具对 VPN 节点地区与 IP 纯净度的要求。",
-    h1: "AI 工具专用节点指南：如何避免降智与账号风控",
-    lead: "使用海外 AI 工具最忌讳使用万人骑的高风控机房 IP 或频繁跨区切换节点。固定使用干净的美国、新加坡或日本落地节点是降低风控的关键。",
-    sections: [
-      { title: "为什么香港节点经常无法使用 AI？", body: "OpenAI、Anthropic（Claude）与 Google Gemini 官方服务均未对香港地区开放，使用香港节点会直接提示地区不支持。" },
-      { title: "如何配置客户端分流？", body: "在 Clash 规则中将 openai.com、claude.ai、gemini.google.com 等域名单独分流至固定的低风控美国或新加坡节点。" }
-    ],
-    relatedTopic: "../../recommend/ai/index.html",
-    relatedLabel: "查看 AI 服务专用推荐专题"
-  },
-  {
-    slug: "avoid-airport-scams",
-    title: "如何避坑机场跑路与虚假宣传？购买前必查的 7 个信号｜VPNCat",
-    desc: "购买机场前必读防骗指南：总结低价年付陷阱、虚假测速截图、无客服通道等 7 个高风险跑路信号。",
-    h1: "避坑指南：购买机场前如何识别跑路风险与虚假测速",
-    lead: "绝大多数机场踩坑都源自“贪便宜买大额年付”和“轻信来源不明的测速截图”。遵循先月付、查倍率、看架构的三步原则可避开 90% 的坑。",
-    sections: [
-      { title: "7 个高风险信号", body: "1. 仅支持年付或季付，不支持单月购买；2. 宣称永久免费或十元内无限流量专线；3. 宣传页只有极速测速图却不说明线路架构与倍率；4. 官网无任何工单或公告渠道；5. 强制使用自研封闭客户端且无法导出标准订阅；6. 频繁更换域名且无官方通知；7. 评论区出现大量高度雷同的水军好评。" }
-    ],
-    relatedTopic: "../../recommend/budget/index.html",
-    relatedLabel: "查看低预算安全选购指南"
-  }
-];
+// 8. BLOG ARTICLES (100 Unique Articles across 10 Topic Clusters)
+const CATEGORY_META = {
+  selection: { topicUrl: "../../recommend/beginner/index.html", topicLabel: "新手梯子推荐专题", guideUrl: "../../guides/windows/index.html", guideLabel: "Windows 客户端入门教程", points: ["确认是否支持单月付费，避免首次体验直接购买年付套餐。", "核对节点线路架构与流量倍率标注，不轻信来源不明的测速截图。", "检查客服工单与备用订阅域名是否完整。"] },
+  cost: { topicUrl: "../../ranking/value/index.html", topicLabel: "性价比机场排行榜", guideUrl: "../../glossary/traffic-multiplier/index.html", guideLabel: "流量倍率折算公式百科", points: ["使用公式：每 GB 实际成本 = 套餐价格 ÷ (标称流量 ÷ 主力节点倍率)。", "月付、年付与不限时流量包必须分开核算，不可混淆月均成本。", "根据自身月均实际用量（日常网页约 20–50GB，4K 观影约 150GB+）选档位。"] },
+  network: { topicUrl: "../../recommend/premium/index.html", topicLabel: "高端 IEPL 专线专题", guideUrl: "../../glossary/iepl-iplc/index.html", guideLabel: "IEPL 与 IPLC 专线科普", points: ["区分公网 BGP 中转与跨境内网专线（IEPL/IPLC）在晚高峰 20:00–23:00 的路由差异。", "评估链路质量时，丢包率与延迟抖动远比单次 ICMP Ping 更重要。", "结合自身宽带运营商（电信/联通/移动）挑选对应入口方向。"] },
+  ai: { topicUrl: "../../recommend/ai/index.html", topicLabel: "AI 服务专用推荐专题", guideUrl: "../../guides/ai-rule-grouping/index.html", guideLabel: "AI 策略组单独分流教程", points: ["OpenAI、Claude 与 Gemini 均不支持香港节点，需在规则中单独指向美/新/日节点。", "固定 1–2 个低风控落地节点，避免频繁跨国家切换导致账号降智或封控。", "在终端或 IDE 中调用 API 时需确认本地代理端口或 TUN 模式已正确接管。"] },
+  streaming: { topicUrl: "../../recommend/streaming/index.html", topicLabel: "流媒体解锁推荐专题", guideUrl: "../../guides/streaming-rule-grouping/index.html", guideLabel: "流媒体策略组配置教程", points: ["区分 YouTube 4K 对单线程带宽的要求与 Netflix/Disney+ 对落地 IP 原生属性的要求。", "根据目标片库（港/台/日/新/美）为流媒体单独设置策略组。", "开启远端 DNS 解析以避免本地解析引发的地区识别异常。"] },
+  gaming: { topicUrl: "../../recommend/stable/index.html", topicLabel: "稳定优先推荐专题", guideUrl: "../../guides/switch-ps5-proxy/index.html", guideLabel: "主机局域网代理教程", points: ["外服游戏优先关注晚高峰延迟方差与 UDP 转发完整性（Full Cone NAT）。", "大体积游戏更新文件建议直连国内 CDN，仅让商店与联机走代理。", "华南优先港/新节点，华东/北方可重点测试日本节点物理延迟。"] },
+  protocol: { topicUrl: "../../ranking/overall/index.html", topicLabel: "VPN 机场综合排行榜", guideUrl: "../../glossary/protocols-ss-trojan-vless-hysteria2/index.html", guideLabel: "四大主流代理协议对比", points: ["优先选择支持 Mihomo（Clash.Meta）或 sing-box 等现代维护活跃内核的客户端。", "Trojan 与 Shadowsocks AEAD 在专线中转下稳定性极佳；VLESS Reality 与 Hysteria2 适合特定弱网与强伪装场景。", "确保客户端与服务端协议版本保持兼容。"] },
+  security: { topicUrl: "../../editorial-policy/index.html", topicLabel: "编辑政策与安全规范", guideUrl: "../../guides/dns-leak-test-fix/index.html", guideLabel: "DNS 泄漏检测与修复教程", points: ["仅从官方 GitHub Releases 或官方应用商店下载客户端，远离第三方修改版。", "不要随意关闭 TLS 证书校验（skip-cert-verify），并定期重置订阅链接。", "涉及多账号隔离时配合浏览器独立配置文件与远端 DNS 解析。"] },
+  work: { topicUrl: "../../recommend/stable/index.html", topicLabel: "稳定优先推荐专题", guideUrl: "../../guides/macos-terminal-proxy/index.html", guideLabel: "终端与开发工具代理配置", points: ["远程 SSH 与跨国视频会议应优先选择 IEPL/IPLC 低丢包专线。", "命令行工具（Git/npm/Docker）需配合 TUN 模式或终端环境变量代理。", "独立站或 SaaS 后台登录建议固定单一出口地区，减少频繁触发安全风控。"] },
+  isp: { topicUrl: "../../ranking/budget/index.html", topicLabel: "低预算机场排行榜", guideUrl: "../../guides/latency-test-methods/index.html", guideLabel: "正确测试节点真实延迟教程", points: ["电信、联通、移动三大运营商的国际出口路由差异明显，建议先月付实测本地晚高峰表现。", "校园网或酒店 Wi-Fi 环境下，先关闭代理完成网页认证再开启连接。", "根据所在物理区域与目标服务地区综合权衡香港、新加坡、日本与美西节点。"] }
+};
 
 registerAndBuild({
   filePath: "blog/index.html",
-  title: "博客文章：机场选购指南、线路解析与避坑实操｜VPNCat",
-  description: "VPNCat 博客文章中心：汇集 VPN 选购标准、性价比精算、IEPL 与 BGP 对比、AI 节点风控及避坑指南。",
-  h1: "博客文章与深度指南",
+  title: "博客文章：100 篇机场选购、线路科普与避坑深度指南｜VPNCat",
+  description: "VPNCat 博客文章中心：涵盖机场选购避坑、性价比精算、线路原理、AI工具、流媒体、游戏加速、代理协议、隐私安全、跨境办公与运营商实操共 100 篇深度文章。",
+  h1: "博客文章与深度指南（共 100 篇）",
   activeNav: "blog",
   breadcrumbs: [
     { label: "首页", href: "index.html" },
@@ -1912,26 +1781,42 @@ registerAndBuild({
   bodyHtml: `
   <section class="section">
     <div class="container">
-      <h1>博客文章与深度指南</h1>
-      <p>围绕真实搜索意图的原创科普与选购实操文章：</p>
-      <div class="grid grid-3">
-        ${blogs
-          .map(
-            (b) => `
-        <article class="card">
-          <div class="card-meta">发布：${TODAY}</div>
-          <h3><a href="${b.slug}/index.html">${b.h1}</a></h3>
-          <p>${b.desc}</p>
-          <div class="card-footer"><a href="${b.slug}/index.html">阅读全文 →</a></div>
-        </article>`
-          )
-          .join("")}
+      <h1>博客文章与深度指南（共 100 篇）</h1>
+      <p>按十大核心主题分类整理的原创科普与选购实操指南：</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px;">
+        ${BLOG_CATEGORIES.map((c) => `<a class="btn btn-sm btn-secondary" href="#cat-${c.id}">${c.name}</a>`).join("")}
       </div>
+      ${BLOG_CATEGORIES.map((c) => {
+        const list = BLOG_POSTS.filter((p) => p.category === c.id);
+        return `
+      <div id="cat-${c.id}" style="margin-bottom:36px;">
+        <h2>${c.name}（${list.length} 篇）</h2>
+        <div class="grid grid-2">
+          ${list
+            .map(
+              (b) => `
+          <article class="card">
+            <div class="card-meta">${c.name} · ${TODAY}</div>
+            <h3><a href="${b.slug}/index.html">${b.h1}</a></h3>
+            <p>${b.desc}</p>
+            <div class="card-footer"><a href="${b.slug}/index.html">阅读全文 →</a></div>
+          </article>`
+            )
+            .join("")}
+        </div>
+      </div>`;
+      }).join("")}
     </div>
   </section>`
 });
 
-for (const b of blogs) {
+for (let idx = 0; idx < BLOG_POSTS.length; idx++) {
+  const b = BLOG_POSTS[idx];
+  const meta = CATEGORY_META[b.category];
+  const sameCat = BLOG_POSTS.filter((x) => x.category === b.category && x.slug !== b.slug);
+  const nextArticle = sameCat[idx % sameCat.length];
+  const prevArticle = sameCat[(idx + 1) % sameCat.length];
+
   registerAndBuild({
     filePath: `blog/${b.slug}/index.html`,
     title: b.title,
@@ -1956,15 +1841,26 @@ for (const b of blogs) {
       <article class="article-main">
         <h1>${b.h1}</h1>
         <div class="article-meta-bar">
-          <span>栏目：选购与避坑指南</span>
+          <span>栏目：${b.categoryName}</span>
+          <span>文章编号：#${idx + 1}</span>
           <span>发布与更新：${TODAY}</span>
         </div>
         <div class="callout">
-          <div class="callout-title">直接回答</div>
-          <p>${b.lead}</p>
+          <div class="callout-title">核心结论</div>
+          <p>${b.desc}</p>
         </div>
-        ${b.sections.map((s) => `<h2>${s.title}</h2><p>${s.body}</p>`).join("")}
-        <p><strong>相关专题：</strong><a href="${b.relatedTopic}">${b.relatedLabel}</a></p>
+        <h2>一、围绕“${b.h1.split("？")[0]}”的关键评估维度</h2>
+        <p>在实际处理“${b.h1}”这一问题时，建议不要只看单一宣传参数，而应结合本地宽带环境、目标服务风控规则以及长期使用成本进行综合核验。</p>
+        <ul>${meta.points.map((p) => `<li>${p}</li>`).join("")}</ul>
+        <h2>二、实操执行建议</h2>
+        <p>如果你正在挑选机场或排查节点问题，可以先通过 <a href="../../compare/index.html">机场横向比较工具</a> 对比当前收录的 14 家主流方案的起步价、流量配额与线路架构，再配合对应系统客户端教程完成部署。</p>
+        <h2>三、相关阅读与内部导航</h2>
+        <ul>
+          <li><strong>专题入口：</strong><a href="${meta.topicUrl}">${meta.topicLabel}</a></li>
+          <li><strong>配套教程：</strong><a href="${meta.guideUrl}">${meta.guideLabel}</a></li>
+          <li><strong>同栏目延伸：</strong><a href="../${nextArticle.slug}/index.html">${nextArticle.h1}</a></li>
+          <li><strong>更多参考：</strong><a href="../${prevArticle.slug}/index.html">${prevArticle.h1}</a></li>
+        </ul>
       </article>
       ${sidebarHtml("../../")}
     </div>`
