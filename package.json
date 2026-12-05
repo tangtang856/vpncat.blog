@@ -1,0 +1,16 @@
+{
+  "name": "vpncat-blog",
+  "version": "1.0.0",
+  "private": true,
+  "description": "VPNCat 中文机场资讯与 Bing SEO 静态网站（纯 HTML + 原生 CSS + 轻量原生 JS）",
+  "type": "module",
+  "scripts": {
+    "generate": "node scripts/generate-site.mjs",
+    "audit:seo": "node scripts/audit-seo.mjs",
+    "audit:links": "node scripts/check-links.mjs",
+    "audit:content": "node scripts/validate-content.mjs",
+    "audit": "npm run audit:seo && npm run audit:links && npm run audit:content",
+    "build": "npm run audit && node scripts/build-dist.mjs",
+    "indexnow": "node scripts/indexnow.mjs"
+  }
+}
