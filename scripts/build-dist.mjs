@@ -16,6 +16,7 @@ const INCLUDE_ROOT_FILES = [
 const INCLUDE_DIRS = [
   "css",
   "js",
+  "images",
   "recommend",
   "ranking",
   "airport",

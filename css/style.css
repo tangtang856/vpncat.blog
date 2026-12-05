@@ -41,7 +41,14 @@ body {
   font-size: 16px;
   line-height: 1.75;
   color: var(--text-main);
-  background-color: var(--bg-page);
+  background-color: #080d1c;
+  background-image:
+    linear-gradient(rgba(8, 13, 28, 0.52), rgba(8, 13, 28, 0.65)),
+    url("../images/bg-network.jpg");
+  background-size: cover;
+  background-position: center center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
   overflow-x: hidden;
 }
 
@@ -218,18 +225,18 @@ code {
   align-items: center;
   gap: 6px;
   font-size: 0.86rem;
-  color: var(--text-muted);
+  color: #cbd5e1;
   margin: 18px 0 12px;
 }
-.breadcrumb a { color: var(--text-muted); }
-.breadcrumb a:hover { color: var(--primary); }
+.breadcrumb a { color: #93c5fd; }
+.breadcrumb a:hover { color: #ffffff; }
 
 /* Rich Gradient Tech Hero */
 .hero-portal {
   background:
-    radial-gradient(circle at 85% 15%, rgba(14, 165, 233, 0.25) 0%, transparent 45%),
-    radial-gradient(circle at 15% 85%, rgba(99, 102, 241, 0.28) 0%, transparent 50%),
-    linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #172554 100%);
+    radial-gradient(circle at 85% 15%, rgba(14, 165, 233, 0.22) 0%, transparent 45%),
+    radial-gradient(circle at 15% 85%, rgba(99, 102, 241, 0.25) 0%, transparent 50%),
+    rgba(11, 18, 36, 0.42);
   color: #f8fafc;
   padding: 46px 0 64px;
   position: relative;
@@ -371,9 +378,22 @@ code {
 /* Sections */
 .section { padding: 38px 0; }
 .section-alt {
-  background: var(--bg-surface);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+  background: rgba(10, 16, 34, 0.48);
+  backdrop-filter: blur(6px);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.section > .container > h1,
+.section > .container > h2,
+.section > .container > div > h2,
+.section-header h2 {
+  color: #ffffff;
+}
+.section > .container > p,
+.section > .container > .card-meta,
+.section-desc {
+  color: #e2e8f0;
 }
 
 .section-header {
@@ -393,9 +413,9 @@ code {
   bottom: 4px;
   width: 4px;
   border-radius: 4px;
-  background: linear-gradient(180deg, #4f46e5 0%, #0ea5e9 100%);
+  background: linear-gradient(180deg, #38bdf8 0%, #818cf8 100%);
 }
-.section-desc { color: var(--text-muted); margin: 4px 0 0 14px; font-size: 0.92rem; }
+.section-desc { margin: 4px 0 0 14px; font-size: 0.92rem; }
 
 /* Grids & Elevated Cards */
 .grid { display: grid; gap: 20px; }
@@ -405,8 +425,22 @@ code {
 @media (max-width: 980px) { .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
 
+.card,
+.portal-brand-card,
+.step-bento,
+.scenario-card,
+.editorial-list,
+.floating-bar,
+.table-wrap,
+.article-main,
+.sidebar-box,
+.faq-item,
+.compare-controls {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+}
+
 .card {
-  background: var(--bg-surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   padding: 20px;
