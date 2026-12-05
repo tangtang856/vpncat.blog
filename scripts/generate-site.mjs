@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { BLOG_CATEGORIES, BLOG_POSTS, GUIDES_LIST } from "./content-catalog.mjs";
+import { BRAND_DEEP_NOTES } from "./brand-notes.mjs";
 
 const ROOT = process.cwd();
 const DOMAIN = "https://vpncat.blog";
@@ -1438,6 +1439,10 @@ for (let i = 0; i < AIRPORTS.length; i++) {
   const prevA = AIRPORTS[(i - 1 + AIRPORTS.length) % AIRPORTS.length];
   const nextA = AIRPORTS[(i + 1) % AIRPORTS.length];
   const brandTitleBase = a.shortName;
+  const note = BRAND_DEEP_NOTES[a.slug];
+  const peerLinks = note.peers
+    .map((pid) => AIRPORTS.find((x) => x.slug === pid))
+    .filter(Boolean);
   const couponText = a.couponCode ? `，结账可使用优惠码 ${a.couponCode}` : "";
   const speedExpectation = a.lineType.includes("纯专线") || a.lineType.includes("IEPL") || a.lineType.includes("IPLC")
     ? "采用跨境内网专线架构，理论上在晚高峰 20:00–23:00 具备更低的公网拥堵丢包率与更稳定的长连接延迟。"
@@ -1466,8 +1471,8 @@ for (let i = 0; i < AIRPORTS.length; i++) {
           ${a.couponCode ? `<span>优惠码：<code>${a.couponCode}</code></span>` : ""}
         </div>
         <div class="callout">
-          <div class="callout-title">档案摘要</div>
-          <p>${a.description}</p>
+          <div class="callout-title">档案摘要与品牌定位</div>
+          <p>${note.positioning}</p>
         </div>
         <h2>套餐价格与节点基础参数</h2>
         <div class="table-wrap">
@@ -1486,12 +1491,18 @@ for (let i = 0; i < AIRPORTS.length; i++) {
             </tbody>
           </table>
         </div>
-        <h2>节点线路与测速说明</h2>
+        <h2>协议栈与成本精算说明</h2>
+        <p>${note.protocolAnalysis}</p>
+        <p>${note.costMath}</p>
+        <h2>三网接入与节点测速建议</h2>
+        <p>${note.ispAdvice}</p>
         <p>${speedExpectation} 购买前建议先按月付费，并在 <a href="../../guides/latency-test-methods/index.html">客户端 URL-Test 与晚高峰 4K 单线程测速</a> 中验证本地宽带体验。</p>
         <h2>核心优点</h2>
         <ul>${a.advantages.map((x) => `<li>${x}</li>`).join("")}</ul>
         <h2>注意事项与缺点</h2>
         <ul>${a.disadvantages.map((x) => `<li>${x}</li>`).join("")}</ul>
+        <h2>同类方案参考</h2>
+        <ul>${peerLinks.map((p) => `<li><a href="../${p.slug}/index.html">${p.name}</a>（${p.priceSummary} / ${p.trafficSummary} · ${p.lineType}）</li>`).join("")}</ul>
         <h2>数据来源</h2>
         <ul>${a.sources.map((s) => `<li>${s}</li>`).join("")}</ul>
         <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;">
@@ -1505,7 +1516,7 @@ for (let i = 0; i < AIRPORTS.length; i++) {
     </div>`
   });
 
-  // Independent 17-Point Review Page
+  // Independent Deep Review Page
   registerAndBuild({
     filePath: `review/${a.slug}/index.html`,
     title: `${brandTitleBase}如何？${brandTitleBase}机场评测：套餐价格、流量、节点测速与优惠码｜VPNCat`,
@@ -1537,7 +1548,7 @@ for (let i = 0; i < AIRPORTS.length; i++) {
 
         <div class="callout">
           <div class="callout-title">一句话结论：${brandTitleBase}值得买吗？</div>
-          <p>${a.description}${a.couponCode ? ` 结账可使用专属优惠码 <code>${a.couponCode}</code> 降低首单成本。` : ""} 综合来看，该方案主要适合：${a.suitableFor.join("、")}。</p>
+          <p>${note.positioning}${a.couponCode ? ` 结账可使用专属优惠码 <code>${a.couponCode}</code> 降低首单成本。` : ""} 综合来看，该方案主要适合：${a.suitableFor.join("、")}。</p>
         </div>
 
         <div style="margin-bottom:18px;display:flex;gap:12px;flex-wrap:wrap;">
@@ -1545,10 +1556,11 @@ for (let i = 0; i < AIRPORTS.length; i++) {
           <a class="btn btn-secondary" href="../../compare/index.html">与其他机场横向对比</a>
         </div>
 
-        <h2 id="intro">1. ${brandTitleBase}基本介绍与定位</h2>
-        <p>${a.name} 定位为“${a.lineType}”网络加速服务，入门起步价为 <strong>${a.priceSummary}</strong>，提供 <strong>${a.trafficSummary}</strong> 配额（折合单 GB 成本约 <strong>${a.costPerGB}</strong>）。在主流中文机场梯队中，其核心受众聚焦于${a.suitableFor.join("及")}。</p>
+        <h2 id="intro">1. ${brandTitleBase}品牌定位与市场表现</h2>
+        <p>${note.positioning}</p>
+        <p>在当前 14 家主流收录方案中，${a.name} 的入门门槛为 <strong>${a.priceSummary}</strong>，提供 <strong>${a.trafficSummary}</strong> 配额（折合单 GB 成本约 <strong>${a.costPerGB}</strong>），核心受众聚焦于${a.suitableFor.join("及")}。</p>
 
-        <h2 id="plans">2. 套餐价格与流量精算表</h2>
+        <h2 id="plans">2. 套餐价格与流量倍率精算</h2>
         <div class="table-wrap">
           <table>
             <thead><tr><th>套餐档位</th><th>计费周期</th><th>参考价格</th><th>月度可用流量</th><th>单 GB 成本</th><th>优惠码</th></tr></thead>
@@ -1557,34 +1569,42 @@ for (let i = 0; i < AIRPORTS.length; i++) {
             </tbody>
           </table>
         </div>
-        <p>提示：购买高阶档位或年付套餐前，建议先确认主力节点的流量倍率是否为 1x，并优先通过月付验证本地网络适配度。</p>
+        <p><strong>成本精算分析：</strong>${note.costMath} 如需了解流量倍率如何影响实际扣费，可参阅 <a href="../../glossary/traffic-multiplier/index.html">流量倍率折算公式百科</a>。</p>
 
-        <h2 id="nodes">3. 节点覆盖与线路架构分析</h2>
+        <h2 id="nodes">3. 节点地区、线路架构与协议栈解析</h2>
         <ul>
           <li><strong>线路架构</strong>：${a.lineType}</li>
           <li><strong>落地地区</strong>：${a.regions.join("、")}</li>
           <li><strong>支持协议</strong>：${a.protocols.join(" / ")}</li>
           <li><strong>并发设备数</strong>：${a.deviceLimit}（请以官网下单页条款为准）</li>
         </ul>
+        <p><strong>协议技术解读：</strong>${note.protocolAnalysis}</p>
 
-        <h2 id="speedtest">4. 节点测速与稳定性核验信息</h2>
+        <h2 id="speedtest">4. 节点测速与三网（电信/联通/移动）稳定性分析</h2>
         <div class="callout callout-warn">
           <div class="callout-title">测速核验说明（坚持不虚构跑分）</div>
           <p><strong>当前实测状态：</strong>本站尚未完成针对 ${brandTitleBase} 的本地三网晚高峰实测跑分，因此<strong>不虚构任何虚假 Mbps 带宽或 ms 延迟截图</strong>。</p>
         </div>
-        <p><strong>基于线路架构的客观评估：</strong>${speedExpectation} 建议您在订阅后，重点在晚上 20:00–23:00 执行以下两项自测：</p>
+        <p><strong>三网接入与线路预期：</strong>${speedExpectation} ${note.ispAdvice}</p>
+        <p>建议您在订阅后，重点在晚上 20:00–23:00 执行以下两项自测：</p>
         <ol>
           <li>在客户端（如 Clash Verge Rev / Shadowrocket）使用 <code>URL-Test</code> 观察实际 HTTPS 握手延迟，而非仅看 ICMP Ping。</li>
           <li>打开 YouTube 4K 视频开启“详细统计信息”，观察单线程 <code>Connection Speed</code> 是否满足 25,000 Kbps 以上的流畅缓冲需求（详见 <a href="../../guides/latency-test-methods/index.html">节点真实测速教程</a>）。</li>
         </ol>
 
-        <h2 id="clients">5. 全平台客户端支持</h2>
-        <p>${brandTitleBase} 支持 ${a.protocols.join("、")} 协议，可无缝配合主流客户端使用：Windows（<a href="../../guides/windows/index.html">Clash Verge Rev / v2rayN</a>）、Android（<a href="../../guides/android/index.html">Clash Meta / v2rayNG</a>）、iOS（<a href="../../guides/ios/index.html">Shadowrocket / Stash</a>）与 macOS（<a href="../../guides/macos/index.html">Clash Verge Rev / Surge</a>）。</p>
-
-        <h2 id="ai-streaming">6. AI 工具与流媒体支持情况</h2>
+        <h2 id="clients">5. 全平台客户端与配置教程</h2>
+        <p>${brandTitleBase} 支持 ${a.protocols.join("、")} 协议，可配合各平台主流客户端快速完成订阅导入：</p>
         <ul>
-          <li><strong>AI 工具（ChatGPT / Claude / Gemini）</strong>：${a.aiSupport}（提示：香港节点通常不支持 OpenAI/Claude，建议在客户端规则中将 AI 流量分流至新加坡或美国节点）。</li>
-          <li><strong>流媒体平台（Netflix / Disney+ / YouTube 4K）</strong>：${a.streamingSupport}。</li>
+          <li>Windows 桌面端：<a href="../../guides/windows/index.html">Clash Verge Rev / v2rayN 教程</a>（支持 <a href="../../guides/windows-tun-mode/index.html">TUN 虚拟网卡模式</a>）</li>
+          <li>macOS 苹果电脑：<a href="../../guides/macos/index.html">Clash Verge Rev / Surge 教程</a></li>
+          <li>iOS（iPhone / iPad）：<a href="../../guides/ios/index.html">Shadowrocket / Stash 教程</a>（含 <a href="../../guides/ios-apple-id-guide/index.html">外区 Apple ID 安全指南</a>）</li>
+          <li>Android 安卓手机：<a href="../../guides/android/index.html">Clash Meta / v2rayNG 教程</a></li>
+        </ul>
+
+        <h2 id="ai-streaming">6. AI 工具与流媒体解锁评估</h2>
+        <ul>
+          <li><strong>AI 工具（ChatGPT / Claude / Gemini）</strong>：${a.aiSupport}。建议参考 <a href="../../guides/ai-rule-grouping/index.html">AI 策略组单独分流教程</a>，将 OpenAI/Anthropic 流量固定指向新加坡或美国低风控节点，避开香港地区限制。</li>
+          <li><strong>流媒体平台（Netflix / Disney+ / YouTube 4K）</strong>：${a.streamingSupport}。多区片库切换可配合 <a href="../../guides/streaming-rule-grouping/index.html">流媒体策略组教程</a>。</li>
         </ul>
 
         <h2 id="pros-cons">7. 优缺点客观评估</h2>
@@ -1593,27 +1613,41 @@ for (let i = 0; i < AIRPORTS.length; i++) {
         <h3>注意事项与不足</h3>
         <ul>${a.disadvantages.map((x) => `<li>${x}</li>`).join("")}</ul>
 
-        <h2 id="audience">8. 适合人群与购买前避坑检查</h2>
+        <h2 id="peers">8. 同档位竞品横向对比建议</h2>
+        <p>如果你正在犹豫是否选择 ${brandTitleBase}，建议将其与以下同价位或同架构方案放在 <a href="../../compare/index.html">机场横向比较工具</a> 中并排对比：</p>
+        <ul>
+          ${peerLinks.map((p) => `<li><a href="../${p.slug}/index.html">${p.name} 深度评测</a>：${p.priceSummary} · ${p.trafficSummary}（${p.costPerGB}）· ${p.lineType}</li>`).join("")}
+        </ul>
+
+        <h2 id="audience">9. 适合人群与购买前避坑检查</h2>
         <p><strong>适合人群：</strong>${a.suitableFor.join("、")}。</p>
         <p><strong>购买前注意：</strong>首次使用强烈建议选择月付小额试错；确认退换条款、多设备限制与流量倍率，并参考 <a href="../../blog/avoid-airport-scams/index.html">机场避坑指南</a>。</p>
 
-        <h2 id="faq">9. 常见问题（FAQ）</h2>
+        <h2 id="faq">10. ${brandTitleBase} 常见问题（FAQ）</h2>
         <div class="faq-list">
           <details class="faq-item">
             <summary>${brandTitleBase} 怎么使用优惠码？</summary>
             <p>${a.couponCode ? `在 ${brandTitleBase} 官网选购套餐进入结账页面时，在优惠码栏输入 <code>${a.couponCode}</code> 即可核对折扣后金额。` : `${brandTitleBase} 当前公开资料未标注通用优惠码，建议直接查看官网当前活动档位。`}</p>
           </details>
           <details class="faq-item">
+            <summary>${brandTitleBase} 支持哪些客户端？</summary>
+            <p>支持 ${a.protocols.join("、")} 协议，通用开源客户端如 Windows/macOS 的 Clash Verge Rev、v2rayN，iOS 的 Shadowrocket/Stash，以及 Android 的 Clash Meta/NekoBox 均可使用。</p>
+          </details>
+          <details class="faq-item">
+            <summary>${brandTitleBase} 可以用来访问 ChatGPT 和 Claude 吗？</summary>
+            <p>AI 工具可用性主要取决于落地 IP 地区与纯净度。请避开香港节点，并在客户端分流规则中将其固定指向新加坡、日本或美国节点。</p>
+          </details>
+          <details class="faq-item">
             <summary>为什么本评测没有列出具体的“测速 500Mbps”截图？</summary>
             <p>不同地区、不同宽带运营商（电信/联通/移动）在白天与晚高峰的测速差异极大。VPNCat 坚持不搬运或虚构无验证的极速截图，所有未实测数值均如实标明状态。</p>
           </details>
           <details class="faq-item">
-            <summary>如何将 ${brandTitleBase} 与其他机场并排比较？</summary>
-            <p>你可以打开 <a href="../../compare/index.html">机场横向比较工具</a>，自由选择 2–4 家品牌对比价格、单 GB 成本、协议与线路架构。</p>
+            <summary>第一次购买 ${brandTitleBase} 建议买月付还是年付？</summary>
+            <p>建议优先购买月付套餐测试 1–2 周晚高峰稳定性，确认符合自身宽带与客户端需求后，再考虑季付或年付优惠。</p>
           </details>
         </div>
 
-        <h2 id="sources">10. 数据来源与透明度说明</h2>
+        <h2 id="sources">11. 数据来源与透明度说明</h2>
         <p><strong>信息区分：</strong>价格、流量、线路架构与协议整理自公开资料（${a.sources.join("、")}）；设备并发数与晚高峰本地实测跑分当前标注为待核实。</p>
         <div style="margin-top:16px;display:flex;gap:12px;flex-wrap:wrap;">
           <a class="btn btn-primary" href="${a.affiliateUrl}" target="_blank" rel="nofollow sponsored noopener">前往 ${a.shortName} 官网</a>
@@ -1622,14 +1656,15 @@ for (let i = 0; i < AIRPORTS.length; i++) {
         ${renderPagerHtml(`../${prevA.slug}/index.html`, `${prevA.shortName} 评测`, `../${nextA.slug}/index.html`, `${nextA.shortName} 评测`, "← 上一家评测", "下一家评测 →")}
       </article>
       ${sidebarHtml("../../", [
-        { id: "intro", label: "基本介绍与定位" },
-        { id: "plans", label: "套餐价格与流量表" },
-        { id: "nodes", label: "节点与线路架构" },
-        { id: "speedtest", label: "测速与稳定性说明" },
-        { id: "clients", label: "客户端支持" },
-        { id: "ai-streaming", label: "AI 与流媒体支持" },
+        { id: "intro", label: "品牌定位与表现" },
+        { id: "plans", label: "套餐价格与精算" },
+        { id: "nodes", label: "节点与协议解析" },
+        { id: "speedtest", label: "测速与三网分析" },
+        { id: "clients", label: "全平台客户端" },
+        { id: "ai-streaming", label: "AI 与流媒体" },
         { id: "pros-cons", label: "优缺点评估" },
-        { id: "faq", label: "常见问题" }
+        { id: "peers", label: "同档位竞品对比" },
+        { id: "faq", label: "常见问题 FAQ" }
       ])}
     </div>`
   });
