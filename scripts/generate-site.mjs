@@ -1183,19 +1183,19 @@ const recommendCategories = [
 
 registerAndBuild({
   filePath: "recommend/index.html",
-  title: "VPN 推荐专题中心：按预算、专线、AI 与流媒体需求分类选购｜VPNCat",
-  description: "VPNCat VPN 与机场推荐专题中心：按低预算、高端专线、新手入门、稳定优先、AI 服务与流媒体六大场景分类选购。",
-  h1: "VPN 与机场推荐专题中心：按实际使用场景精准选择",
+  title: "六大使用场景精准选型中心：按预算、专线、AI 与流媒体分类匹配｜VPNCat",
+  description: "按实际使用场景分类筛选网络加速方案：覆盖低预算月付、IEPL高端专线、新手零基础入门、晚高峰稳定办公、ChatGPT/Claude AI专用及4K流媒体解锁六大专题。",
+  h1: "六大使用场景精准选型中心：按需匹配更省钱",
   activeNav: "recommend",
   breadcrumbs: [
     { label: "首页", href: "index.html" },
-    { label: "机场推荐", href: "recommend/index.html" }
+    { label: "场景选型", href: "recommend/index.html" }
   ],
   bodyHtml: `
   <section class="section">
     <div class="container">
-      <h1>VPN 与机场推荐专题中心：按实际使用场景精准选择</h1>
-      <p>不同用户对 <strong>VPN 推荐</strong> 与 <strong>机场节点</strong> 的核心诉求完全不同：学生与轻量用户更关注月付成本，远程办公开发者看重晚高峰低丢包，AI 用户最在意 IP 纯净度。请根据你的核心需求进入对应专题：</p>
+      <h1>六大使用场景精准选型中心：按需匹配更省钱</h1>
+      <p>不同人群的网络诉求差异很大：学生党看重月付低成本，远程开发者要求晚高峰零丢包，AI 用户最在意落地 IP 纯净度。请选择最贴近你当前需求的使用场景：</p>
       <div class="grid grid-3">
         ${recommendCategories
           .map(
